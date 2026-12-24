@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | Ladoo and Lights</title>
+<meta name="description" content="Accessibility at Ladoo and Lights and how to report a problem.">
+<link rel="canonical" href="https://ladooandlights.com/accessibility.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html">Ladoo and Lights</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="FAQ.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small" href="index.html#contact" data-open-inquiry>Inquire <span class="wide-only">Now</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__bars" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap page-head"><h1>Accessibility</h1><p class="muted">Last updated December 24, 2026</p></div>
+<div class="wrap legal-body"><div class="prose">
+<p>We want everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
+<h2>What we have done</h2><ul><li>Pages, menus, forms and the photo viewer can be used with a keyboard.</li><li>Text and buttons are designed with readable color contrast.</li><li>Form fields have visible labels.</li><li>Event programs shared as images include a text version.</li><li>Motion is reduced if your device asks for it.</li></ul>
+<h2>Known limits</h2><ul><li>Most gallery photos are numbered and do not yet have individual descriptions.</li><li>Live streams use YouTube's player, and captions may not be available for every stream.</li></ul>
+<h2>Tell us about a problem</h2><p>Email <a href="mailto:ladooandlights@gmail.com">ladooandlights@gmail.com</a> with the page address and what went wrong. We can also give you the information another way.</p></div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h2>Ladoo and Lights</h2><p class="muted">Let's make your dream event.</p></div>
+      <nav aria-label="Footer"><h2>Company</h2><ul>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="FAQ.html">FAQ</a></li>
+      </ul></nav>
+      <div><h2>Get in Touch</h2><a href="mailto:ladooandlights@gmail.com">ladooandlights@gmail.com</a></div>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; 2026 Ladoo and Lights. All rights reserved.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<dialog class="modal" id="inquiry" aria-labelledby="inquiry-title">
+  <div class="modal__head">
+    <div><h2 id="inquiry-title">Send an Inquiry</h2><p>We'll get back to you soon!</p></div>
+    <button type="button" class="icon-btn" data-close-inquiry aria-label="Close inquiry form">&times;</button>
+  </div>
+  <div class="modal__body">
+      <form class="form" data-form action="https://formspree.io/f/mdavypbe" method="POST" aria-label="Inquiry form">
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form__row form__row--2">
+          <div class="field"><label for="iq-name">Name <span class="opt">(required)</span></label><input id="iq-name" name="name" type="text" autocomplete="name" required autofocus></div>
+          <div class="field"><label for="iq-email">Email <span class="opt">(required)</span></label><input id="iq-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="form__row form__row--2">
+          <div class="field"><label for="iq-type">Event type</label><select id="iq-type" name="event_type"><option value="">Select an event type</option><option value="Wedding">Wedding</option><option value="Engagement">Engagement</option><option value="Mehndi / Haldi">Mehndi / Haldi</option><option value="Sangeet">Sangeet</option><option value="Birthday">Birthday</option><option value="Corporate Event">Corporate Event</option><option value="Other">Other</option></select></div>
+          <div class="field"><label for="iq-date">Event date</label><input id="iq-date" name="event_date" type="date" data-min-today></div>
+        </div>
+        <div class="field"><label for="iq-msg">Message</label><textarea id="iq-msg" name="message" rows="4" aria-describedby="iq-hint"></textarea><p class="form__note" id="iq-hint">Tell us about your vision, venue, and any special requests.</p></div>
+        <p class="form__note">We use these details to respond to your inquiry. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        <button class="btn" type="submit">Send Inquiry</button>
+        <p class="form__status" role="status"></p>
+      </form>
+  </div>
+</dialog>
+</body>
+</html>
