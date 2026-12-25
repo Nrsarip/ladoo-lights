@@ -130,28 +130,19 @@
     showBanner(false);
   }
 
-  /* ---------- Instagram feed: loads after consent, or when the visitor asks for it ---------- */
+  /* ---------- Instagram feed: loads only once cookies are accepted. The linked
+     photo stays in place until Instagram answers, so a blocked feed never leaves a gap. ---------- */
   function loadInstagram() {
     var box = document.querySelector('[data-instagram]');
-    if (!box || box.querySelector('iframe')) return null;
+    if (!box || box.querySelector('iframe')) return;
     var frame = document.createElement('iframe');
     frame.title = 'Instagram posts from ladooandlightsevents';
-    frame.loading = 'lazy';
     frame.src = box.getAttribute('data-instagram');
     window.addEventListener('message', function (e) {
       if (e.origin !== 'https://www.instagram.com' || e.source !== frame.contentWindow) return;
-      var h = 0;
-      try { var d = JSON.parse(e.data); if (d.type === 'MEASURE') h = Number(d.details.height); } catch (err) { return; }
-      if (h > 200 && h < 1500) frame.style.height = h + 'px';
+      if (String(e.data).indexOf('MOUNTED') !== -1) box.classList.add('is-loaded');
     });
-    box.textContent = '';
-    box.classList.add('is-loaded');
     box.appendChild(frame);
-    return frame;
-  }
-  function initInstagram() {
-    var btn = document.querySelector('[data-instagram-load]');
-    if (btn) btn.addEventListener('click', function () { var f = loadInstagram(); if (f) f.focus(); });
   }
 
   /* ---------- Mobile navigation ---------- */
@@ -250,6 +241,19 @@
     return LABELS[slug] || slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
 
+  // Gallery categories, in the order they appear in the menu.
+  var CATEGORY_NAMES = {
+    'weddings': 'Weddings and Receptions',
+    'home-functions': 'Home Functions',
+    'pujas': 'Pujas',
+    'stages-and-backdrops': 'Stages and Backdrops',
+    'garlands': 'Garlands',
+    'tables-and-welcome': 'Tables and Welcome Displays',
+    'outdoor-events': 'Outdoor Events',
+    'cultural-events': 'Cultural Events',
+    'birthdays-and-graduations': 'Birthdays and Graduations'
+  };
+
   function initGallery() {
     var grid = document.getElementById('autoGalleryGrid');
     if (!grid) return;
@@ -259,7 +263,7 @@
     var moreWrap = document.getElementById('gallery-more');
     var moreBtn = document.getElementById('gallery-more-btn');
     var empty = document.getElementById('gallery-empty');
-    var chipsBox = document.getElementById('gallery-chips');
+    var filterBox = document.getElementById('gallery-filter');
     var filter = 'all';
     var shown = PAGE;
     var matches = cards.slice();
@@ -319,37 +323,57 @@
       var page = matches.slice(0, shown);
       cards.forEach(function (c) { c.classList.toggle('hidden', page.indexOf(c) === -1); });
       layout();
-      if (count) count.textContent = matches.length ? 'Showing ' + page.length + ' of ' + matches.length + ' photos' : '';
+      if (count) count.textContent = matches.length ? page.length + ' of ' + matches.length + ' photos' : '';
       if (empty) empty.classList.toggle('hidden', matches.length > 0);
       if (moreWrap) moreWrap.classList.toggle('hidden', page.length >= matches.length);
       // Move keyboard focus to the first new photo without scrolling the page.
       if (focusFirstNew && matches[shown - PAGE]) matches[shown - PAGE].focus({ preventScroll: true });
     }
 
-    // Filter chips only appear when photos are actually tagged with categories.
+    // The category menu only appears when photos are actually tagged with categories.
     var tags = {};
     cards.forEach(function (c) { cats(c).forEach(function (t) { if (t !== 'all') tags[t] = (tags[t] || 0) + 1; }); });
     // A filter is only worth showing once it holds a few photos.
-    var tagList = Object.keys(tags).filter(function (t) { return tags[t] >= 3; });
-    if (chipsBox && tagList.length) {
-      var all = ['all'].concat(tagList);
-      chipsBox.innerHTML = '';
-      all.forEach(function (t) {
+    var known = Object.keys(CATEGORY_NAMES);
+    var tagList = known.concat(Object.keys(tags).filter(function (t) { return known.indexOf(t) === -1; }))
+      .filter(function (t) { return tags[t] >= 3; });
+    if (filterBox && tagList.length) {
+      var toggle = filterBox.querySelector('.filter__toggle');
+      var menu = filterBox.querySelector('.filter__menu');
+      var list = menu.querySelector('ul');
+      var openMenu = function (open) {
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      ['all'].concat(tagList).forEach(function (t) {
+        var name = t === 'all' ? 'All photos' : CATEGORY_NAMES[t] || titleCase(t);
         var li = document.createElement('li');
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'chip';
-        b.textContent = t === 'all' ? 'All photos' : titleCase(t);
+        b.innerHTML = '<span></span> <span class="filter__n"></span>';
+        b.firstChild.textContent = name;
+        b.lastChild.textContent = t === 'all' ? cards.length : tags[t];
         b.setAttribute('aria-pressed', t === 'all' ? 'true' : 'false');
         b.addEventListener('click', function () {
           filter = t; shown = PAGE;
-          chipsBox.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          list.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          filterBox.querySelector('.filter__current').textContent = name;
+          openMenu(false);
+          toggle.focus({ preventScroll: true });
           render(false);
         });
         li.appendChild(b);
-        chipsBox.appendChild(li);
+        list.appendChild(li);
       });
-      chipsBox.parentElement.classList.remove('hidden');
+      toggle.addEventListener('click', function () { openMenu(menu.hidden); });
+      filterBox.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) { openMenu(false); toggle.focus(); }
+      });
+      filterBox.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !filterBox.contains(e.relatedTarget)) openMenu(false);
+      });
+      document.addEventListener('click', function (e) { if (!filterBox.contains(e.target)) openMenu(false); });
+      filterBox.classList.remove('hidden');
     }
 
     if (moreBtn) moreBtn.addEventListener('click', function () { shown += PAGE; render(true); });
@@ -527,7 +551,6 @@
     initGallery();
     initFeatured();
     initSlideshow();
-    initInstagram();
     initConsent();
     initMotion();
   });

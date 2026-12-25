@@ -260,11 +260,22 @@ dialog.modal::backdrop { background: rgba(27, 13, 13, .7); }
 .icon-btn:hover { background: #efe7e7; }
 
 /* Gallery */
-.gallery-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
-.chip { min-height: 2.75rem; padding: .45rem 1.1rem; border: 1px solid var(--field-border); border-radius: 999px; background: var(--surface); font-weight: 600; cursor: pointer; }
-.chip:hover { border-color: var(--red-dark); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.gallery-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.gallery-bar__count { margin: 0; color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.filter { min-width: 0; }
+.filter__toggle { display: flex; align-items: center; gap: .5rem; min-height: 3.25rem; padding: 0; border: 0; background: none; color: var(--ink); font-size: .95rem; text-align: left; cursor: pointer; }
+.filter__label { color: var(--muted); white-space: nowrap; }
+.filter__current { font-weight: 700; }
+.filter__toggle::after { content: ""; flex: none; width: .5rem; height: .5rem; margin: -.25rem .25rem 0 .25rem; border: solid var(--red-dark); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.filter__toggle[aria-expanded="true"]::after { margin-top: .25rem; transform: rotate(225deg); }
+.filter__toggle:hover .filter__current { color: var(--red-dark); }
+.filter__menu { position: absolute; right: 0; top: calc(100% + 1px); z-index: 20; width: 20rem; max-width: 100%; padding: .5rem 0; border: 1px solid var(--line); border-top: 2px solid var(--gold); background: #fff; box-shadow: 0 18px 40px rgba(27, 13, 13, .14); }
+.filter__menu ul { margin: 0; padding: 0; list-style: none; }
+.filter__menu button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem; padding: .5rem 1.25rem; border: 0; background: none; color: var(--ink); font-size: .95rem; text-align: left; align-items: center; cursor: pointer; }
+.filter__menu button:hover { background: var(--surface); }
+.filter__menu button[aria-pressed="true"] { color: var(--red-dark); font-weight: 700; }
+.filter__n { color: var(--muted); font-size: .85rem; font-weight: 400; }
+@media (max-width: 30rem) { .filter__label { display: none; } .gallery-bar { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; } }
 .gallery { column-width: 16rem; column-gap: 1rem; }
 .break-inside-avoid { break-inside: avoid; margin: 0 0 1rem; position: relative; overflow: hidden; border-radius: var(--radius); background: #ece6e6; cursor: zoom-in; }
 .break-inside-avoid > :not(img) { display: none !important; }
@@ -632,10 +643,9 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* Instagram feed on the homepage */
-.insta { position: relative; display: flex; align-items: flex-end; width: 100%; max-width: 34rem; min-height: 33rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius); background: #e6dcdc; }
-.insta > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.insta__ask { position: relative; margin: 1.25rem; padding: 1.5rem; border-radius: 4px; background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.insta__ask p { color: var(--ink); }
-.insta.is-loaded { display: block; min-height: 0; background: #fff; }
-.insta iframe { display: block; width: 100%; height: 36.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-@media (prefers-reduced-transparency: reduce) { .insta__ask { background: #fff; } }
+.insta { container-type: inline-size; position: relative; width: 100%; max-width: 34rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius); }
+.insta > a { display: block; }
+.insta img { display: block; width: 100%; height: auto; }
+.insta iframe { position: absolute; inset: 0; display: block; width: 100%; height: calc(66.67cqw + 11rem); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; visibility: hidden; }
+.insta.is-loaded > a { display: none; }
+.insta.is-loaded iframe { position: static; visibility: visible; }

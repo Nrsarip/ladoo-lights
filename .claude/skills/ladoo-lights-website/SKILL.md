@@ -22,7 +22,7 @@ The people asking are usually the owners, not programmers. Talk about photos and
 Photo tool, run from the repository:
 
 ```
-python3 .claude/skills/ladoo-lights-website/scripts/photos.py look|prep|add|list|move|edit|remove|sheet|check
+python3 .claude/skills/ladoo-lights-website/scripts/photos.py look|prep|add|list|move|edit|remove|sheet|check|stamp
 ```
 
 **1. Get the actual files.** Ask for the folder or the attached files. A picture visible only in the chat cannot be put on the website. Ask for originals from the phone or photographer: photos saved from WhatsApp, Instagram or as thumbnails are too small. In Photos on a Mac, that is File > Export > Export Unmodified Original.
@@ -63,7 +63,15 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
 
 - `--at 1` is the top. **The best photos go at the top unless they say otherwise.** Use `sheet` to compare new photos with the current top 12. A new photo goes above only the photos it beats. An ordinary photo goes after the best ones (about position 13), not at the top just because it is new.
 - Do not put near-identical photos, or many from one event, next to each other. Mix mandaps, stages, florals and details.
-- `--category`: any of `weddings`, `receptions`, `floral-mandaps`, `haldi-ceremonies`, `sangeet`. A filter button appears once a category has 3 photos. Leave it empty if unsure.
+- `--category`: every photo needs at least one, and can have several. Go by what the photo shows, and ask if you cannot tell. These are the choices in the gallery's "Browse by" menu:
+  - `weddings`: mandaps, couple seating, aisles, receptions
+  - `home-functions`: decor inside or at the door of a house
+  - `pujas`: deities, altars, lamps
+  - `stages-and-backdrops`: any stage or photo backdrop
+  - `garlands`: garlands shown on their own
+  - `tables-and-welcome`: centerpieces, gift and food tables, carts, signs, venue entrances
+  - `outdoor-events`, `cultural-events` (dance, music, community), `birthdays-and-graduations`
+  - To add a new one, update `CATEGORY_NAMES` in `site.js`, `CATEGORIES` in `photos.py` and the default list in `admin.html`.
 - `--alt`: say what is in the photo in one plain sentence, under about 125 characters, such as "Gold pillar mandap with a red and white rose canopy". It is read aloud to blind visitors and used by Google. No names of clients.
 
 ## Homepage, banners and other pages
@@ -83,6 +91,7 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
 - No em dashes, emojis or salesy filler. Do not change existing wording unless asked. Say "soon", never a promised reply time.
 - Never invent facts, prices, reviews, client names or event counts. Ask.
 - Pages other than `gallery.html` are edited directly. There is no build step.
+- After any edit to `site.css` or `site.js`, run `photos.py stamp`. Without it, visitors get the new page with old saved styles, and it looks broken.
 
 ## Do not break
 

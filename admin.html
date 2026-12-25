@@ -524,15 +524,15 @@
 
         // Load categories from localStorage or use defaults
         function getCategories() {
-            const saved = localStorage.getItem('galleryCategories');
+            const saved = localStorage.getItem('galleryCategories2');
             if (saved) {
                 return JSON.parse(saved);
             }
-            return ['all', 'weddings', 'floral-mandaps', 'haldi-ceremonies', 'receptions', 'sangeet'];
+            return ['all', 'weddings', 'home-functions', 'pujas', 'stages-and-backdrops', 'garlands', 'tables-and-welcome', 'outdoor-events', 'cultural-events', 'birthdays-and-graduations'];
         }
         
         function saveCategories(categories) {
-            localStorage.setItem('galleryCategories', JSON.stringify(categories));
+            localStorage.setItem('galleryCategories2', JSON.stringify(categories));
         }
         
         function getCategoryDisplayName(category) {

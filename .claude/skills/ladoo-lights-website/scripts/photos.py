@@ -12,10 +12,11 @@
   remove FILE                 take out of the gallery (file is kept unless --delete-file)
   sheet  [--start N]          contact sheet of the current gallery, to compare quality
   check                       validate the gallery before publishing
+  stamp                       run after editing site.css or site.js, so visitors get the new version
 
 The first run creates a private Python environment in ~/.cache/ladoo-lights.
 """
-import argparse, html, os, re, subprocess, sys, tempfile
+import argparse, hashlib, html, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ENV = Path.home() / '.cache' / 'ladoo-lights' / 'venv'
@@ -52,7 +53,9 @@ pillow_heif.register_heif_opener()
 ROOT = Path(__file__).resolve().parents[4]
 GALLERY = ROOT / 'gallery.html'
 START, END = '<!-- AUTOGALLERY:START -->', '<!-- AUTOGALLERY:END -->'
-CATEGORIES = ['weddings', 'receptions', 'floral-mandaps', 'haldi-ceremonies', 'sangeet']
+CATEGORIES = ['weddings', 'home-functions', 'pujas',
+              'stages-and-backdrops', 'garlands', 'tables-and-welcome',
+              'outdoor-events', 'cultural-events', 'birthdays-and-graduations']
 WATERMARK = 'Ladoo and Lights'
 CARD = re.compile(r'<div class="break-inside-avoid".*?</div>', re.S)
 
@@ -281,6 +284,26 @@ def sheet(a):
     print('Sheet:', contact_sheet([(f'{i}', load(ROOT / src(c))) for i, c in part], tmp('gallery.jpg'), cols=8, cell=190))
 
 
+def stamped():
+    """Each page with its site.css and site.js links carrying the current file fingerprint."""
+    for p in ROOT.glob('*.html'):
+        old = p.read_bytes().decode('utf-8')
+        new = old
+        for f in ('site.css', 'site.js'):
+            tag = hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8]
+            new = re.sub(r'(?<=")' + re.escape(f) + r'(\?v=\w+)?(?=")', f'{f}?v={tag}', new)
+        yield p, old, new
+
+
+def stamp(a):
+    n = 0
+    for p, old, new in stamped():
+        if new != old:
+            p.write_bytes(new.encode('utf-8'))
+            n += 1
+    print(f'{n} pages updated')
+
+
 def check(a):
     s, x, y, cards = read_cards()
     bad = []
@@ -313,6 +336,7 @@ def check(a):
         for m in set(re.findall(r'(?:src|href)="((?:assets/)?[\w./-]+\.(?:avif|jpe?g|png|css|js))"', p.read_text('utf-8'))):
             if not (ROOT / m).exists():
                 bad.append(f'{p.name}: missing {m}')
+    bad += [f'{p.name}: old site.css/site.js version, run stamp' for p, old, new in stamped() if old != new]
     print('\n'.join(bad) if bad else f'OK: {len(cards)} photos, no problems')
     sys.exit(bool(bad))
 
@@ -335,6 +359,7 @@ c = sub.add_parser('move'); c.add_argument('file'); c.add_argument('--to', type=
 c = sub.add_parser('edit'); c.add_argument('file'); c.add_argument('--alt'); c.add_argument('--category'); c.set_defaults(f=edit)
 c = sub.add_parser('remove'); c.add_argument('file'); c.add_argument('--delete-file', action='store_true'); c.set_defaults(f=remove)
 c = sub.add_parser('sheet'); c.add_argument('--start', type=int, default=1); c.add_argument('--limit', type=int, default=48); c.set_defaults(f=sheet)
+c = sub.add_parser('stamp'); c.set_defaults(f=stamp)
 c = sub.add_parser('check'); c.set_defaults(f=check)
 a = p.parse_args()
 a.f(a)
