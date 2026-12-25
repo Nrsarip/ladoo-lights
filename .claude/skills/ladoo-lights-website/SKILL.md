@@ -91,7 +91,7 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
 - No em dashes, emojis or salesy filler. Do not change existing wording unless asked. Say "soon", never a promised reply time.
 - Never invent facts, prices, reviews, client names or event counts. Ask.
 - Pages other than `gallery.html` are edited directly. There is no build step.
-- After any edit to `site.css` or `site.js`, run `photos.py stamp`. Without it, visitors get the new page with old saved styles, and it looks broken.
+- Edit `site.css` and `site.js`, never the copies in the `v` folder. Then run `photos.py stamp`, which makes a copy with a new name and points every page to it, and commit the `v` folder too. Without this the web host keeps giving visitors old files and the site looks broken.
 
 ## Do not break
 

@@ -284,14 +284,22 @@ def sheet(a):
     print('Sheet:', contact_sheet([(f'{i}', load(ROOT / src(c))) for i, c in part], tmp('gallery.jpg'), cols=8, cell=190))
 
 
+def published(f):
+    """Published name of site.css or site.js: the name changes with the contents, because
+    the web host keeps serving old copies of a file whose name stays the same."""
+    data = (ROOT / f).read_bytes()
+    stem, ext = f.split('.')
+    return f'v/{stem}-{hashlib.sha256(data).hexdigest()[:8]}.{ext}', data
+
+
 def stamped():
-    """Each page with its site.css and site.js links carrying the current file fingerprint."""
+    """Each page as it should be, linking to the current published names."""
     for p in ROOT.glob('*.html'):
         old = p.read_bytes().decode('utf-8')
         new = old
         for f in ('site.css', 'site.js'):
-            tag = hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8]
-            new = re.sub(r'(?<=")' + re.escape(f) + r'(\?v=\w+)?(?=")', f'{f}?v={tag}', new)
+            stem, ext = f.split('.')
+            new = re.sub(rf'(?<=")(?:{stem}\.{ext}(?:\?v=\w+)?|v/{stem}-\w+\.{ext})(?=")', published(f)[0], new)
         yield p, old, new
 
 
@@ -301,6 +309,17 @@ def stamp(a):
         if new != old:
             p.write_bytes(new.encode('utf-8'))
             n += 1
+    # Keep the version that is live now, since visitors may still have those pages open.
+    live = subprocess.run(['git', 'show', 'HEAD:index.html'], cwd=ROOT, capture_output=True, text=True).stdout
+    keep = set(re.findall(r'"(v/site-\w+\.(?:css|js))"', live))
+    (ROOT / 'v').mkdir(exist_ok=True)
+    for f in ('site.css', 'site.js'):
+        name, data = published(f)
+        (ROOT / name).write_bytes(data)
+        keep.add(name)
+    for f in (ROOT / 'v').glob('site-*'):
+        if f'v/{f.name}' not in keep:
+            f.unlink()
     print(f'{n} pages updated')
 
 
@@ -336,6 +355,10 @@ def check(a):
         for m in set(re.findall(r'(?:src|href)="((?:assets/)?[\w./-]+\.(?:avif|jpe?g|png|css|js))"', p.read_text('utf-8'))):
             if not (ROOT / m).exists():
                 bad.append(f'{p.name}: missing {m}')
+    for f in ('site.css', 'site.js'):
+        name, data = published(f)
+        if not (ROOT / name).exists() or (ROOT / name).read_bytes() != data:
+            bad.append(f'{name} is missing or out of date, run stamp')
     bad += [f'{p.name}: old site.css/site.js version, run stamp' for p, old, new in stamped() if old != new]
     print('\n'.join(bad) if bad else f'OK: {len(cards)} photos, no problems')
     sys.exit(bool(bad))
