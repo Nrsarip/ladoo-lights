@@ -630,3 +630,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .brand { font-size: .95rem; letter-spacing: -.02em; }
   .site-header .btn--small, .nav-toggle { padding-inline: .55rem; font-size: .85rem; }
 }
+
+/* Instagram feed on the homepage */
+.insta { position: relative; display: flex; align-items: flex-end; width: 100%; max-width: 34rem; min-height: 33rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius); background: #e6dcdc; }
+.insta > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.insta__ask { position: relative; margin: 1.25rem; padding: 1.5rem; border-radius: 4px; background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.insta__ask p { color: var(--ink); }
+.insta.is-loaded { display: block; min-height: 0; background: #fff; }
+.insta iframe { display: block; width: 100%; height: 36.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+@media (prefers-reduced-transparency: reduce) { .insta__ask { background: #fff; } }

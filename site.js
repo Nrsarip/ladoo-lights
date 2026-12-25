@@ -4,7 +4,7 @@
   'use strict';
 
   var GA_ID = 'G-NCG686845Z';
-  var CONSENT_KEY = 'll_consent'; // "granted" | "denied"
+  var CONSENT_KEY = 'll_consent_2'; // "granted" | "denied". Renamed when Instagram was added, so everyone is asked again.
 
   /* ---------- Analytics with consent ---------- */
   window.dataLayer = window.dataLayer || [];
@@ -79,7 +79,7 @@
 
   function choose(value) {
     saveChoice(value);
-    if (value === 'granted') loadAnalytics(); else stopAnalytics();
+    if (value === 'granted') { loadAnalytics(); loadInstagram(); } else stopAnalytics();
     hideBanner();
   }
 
@@ -94,14 +94,14 @@
     banner.innerHTML =
       '<div class="wrap consent__inner">' +
         '<div>' +
-          '<h2 tabindex="-1">Cookies and analytics</h2>' +
-          '<p>We use Google Analytics cookies to count visits and see which pages are useful. They stay off unless you accept. ' +
+          '<h2 tabindex="-1">Your privacy choices</h2>' +
+          '<p>We use Google Analytics cookies to count visits, and show our Instagram posts, which may set cookies too. Both stay off unless you accept. ' +
           (current ? 'Your current choice: ' + (current === 'granted' ? 'accepted' : 'declined') + '. ' : '') +
           'You can change this at any time from "Cookie settings" in the footer. ' +
           '<a href="privacy.html#cookies">Read our Privacy Policy</a>.</p>' +
         '</div>' +
         '<div class="btn-row">' +
-          '<button type="button" class="btn btn--light" data-consent="granted">Accept analytics</button>' +
+          '<button type="button" class="btn btn--light" data-consent="granted">Accept</button>' +
           '<button type="button" class="btn btn--light" data-consent="denied">Decline</button>' +
         '</div>' +
       '</div>';
@@ -123,11 +123,35 @@
 
   function initConsent() {
     var choice = readChoice();
-    if (choice === 'granted') { loadAnalytics(); return; }
+    if (choice === 'granted') { loadAnalytics(); loadInstagram(); return; }
     if (choice === 'denied') { window['ga-disable-' + GA_ID] = true; return; }
     // No saved choice. Honor the Global Privacy Control signal as a decline.
     if (gpcOn()) { window['ga-disable-' + GA_ID] = true; return; }
     showBanner(false);
+  }
+
+  /* ---------- Instagram feed: loads after consent, or when the visitor asks for it ---------- */
+  function loadInstagram() {
+    var box = document.querySelector('[data-instagram]');
+    if (!box || box.querySelector('iframe')) return null;
+    var frame = document.createElement('iframe');
+    frame.title = 'Instagram posts from ladooandlightsevents';
+    frame.loading = 'lazy';
+    frame.src = box.getAttribute('data-instagram');
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://www.instagram.com' || e.source !== frame.contentWindow) return;
+      var h = 0;
+      try { var d = JSON.parse(e.data); if (d.type === 'MEASURE') h = Number(d.details.height); } catch (err) { return; }
+      if (h > 200 && h < 1500) frame.style.height = h + 'px';
+    });
+    box.textContent = '';
+    box.classList.add('is-loaded');
+    box.appendChild(frame);
+    return frame;
+  }
+  function initInstagram() {
+    var btn = document.querySelector('[data-instagram-load]');
+    if (btn) btn.addEventListener('click', function () { var f = loadInstagram(); if (f) f.focus(); });
   }
 
   /* ---------- Mobile navigation ---------- */
@@ -503,6 +527,7 @@
     initGallery();
     initFeatured();
     initSlideshow();
+    initInstagram();
     initConsent();
     initMotion();
   });
