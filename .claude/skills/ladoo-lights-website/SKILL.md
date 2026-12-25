@@ -98,7 +98,7 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
 - **Inquiry form:** keep the Formspree address, the field names (`name`, `email`, `event_type`, `event_date`, `message`, `_gotcha`) and `data-form`.
 - **gallery.html:** keep the `AUTOGALLERY` comments, `id="autoGalleryGrid"` and plain ASCII text. Use the photo tool instead of editing cards by hand.
 - `CNAME`, `admin.html`, `upload.html`, `holder.html`: leave alone unless asked.
-- **Privacy:** Google Analytics and the Instagram feed load only after the visitor agrees. Anything new that loads from another company needs the same treatment and a line in `privacy.html`.
+- **Privacy:** Google Analytics loads only after the visitor agrees. The owner chose to load the Instagram feed for everyone, and the cookie notice and `privacy.html` say so. If either changes, update both and rename `CONSENT_KEY` in `site.js` so visitors see the new notice. Anything else new that loads from another company needs the same treatment and a line in `privacy.html`.
 - **Accessibility:** every photo has a description, text contrast is at least 4.5:1, everything works by keyboard, and motion stops for people who ask for reduced motion.
 - Never put passwords, tokens, client contact details or private addresses in the repository. Everything in it is public.
 
