@@ -1,6 +1,6 @@
-# Setting up the photo upload page
+# Setting up the photo manager
 
-The page is https://ladooandlights.com/upload.html. It adds photos to the top of the gallery. Each phone or computer needs an access key once.
+The page is https://ladooandlights.com/upload.html. Each phone or computer needs an access key once. To try it without a key or changing anything, open https://ladooandlights.com/upload.html?practice
 
 ## 1. Make a key (one per person)
 
@@ -21,3 +21,13 @@ The page is https://ladooandlights.com/upload.html. It adds photos to the top of
 
 - Anyone with the key can change the website. Never text it, email it, or put it in this repository.
 - If a phone is lost, delete its key at https://github.com/settings/personal-access-tokens
+
+## What it does
+
+- **Add:** put up to 20 new photos in the gallery at a time.
+- **Gallery:** crop, rotate, describe, tag, reorder or remove photos. Use **Select** to change many at once.
+- **Edit categories** (in Gallery): add, rename, reorder or remove the categories visitors browse by. Removing one never deletes photos.
+- **Website:** change the photos on the homepage and other pages. **Pick new photos for me** refreshes the slideshow or the photo wall.
+- Nothing changes on the website until you press **Publish**. **More > Undo last publish** puts it back.
+- Removing a photo keeps its file. Check the box to delete the file too if someone asked for it. Old versions can still be found in the public GitHub history, so ask for help if it must be erased completely.
+- The event page is not in the photo manager, because printed QR codes lead to it.

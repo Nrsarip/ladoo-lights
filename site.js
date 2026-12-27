@@ -242,18 +242,10 @@
     return LABELS[slug] || slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
 
-  // Gallery categories, in the order they appear in the menu.
-  var CATEGORY_NAMES = {
-    'weddings': 'Weddings and Receptions',
-    'home-functions': 'Home Functions',
-    'pujas': 'Pujas',
-    'stages-and-backdrops': 'Stages and Backdrops',
-    'garlands': 'Garlands',
-    'tables-and-welcome': 'Tables and Welcome Displays',
-    'outdoor-events': 'Outdoor Events',
-    'cultural-events': 'Cultural Events',
-    'birthdays-and-graduations': 'Birthdays and Graduations'
-  };
+  // Category names in menu order. They are kept in gallery.html, where the photo manager can change them.
+  function categoryNames() {
+    try { return JSON.parse(document.getElementById('gallery-categories').textContent) || {}; } catch (e) { return {}; }
+  }
 
   function initGallery() {
     var grid = document.getElementById('autoGalleryGrid');
@@ -334,10 +326,11 @@
     // The category menu only appears when photos are actually tagged with categories.
     var tags = {};
     cards.forEach(function (c) { cats(c).forEach(function (t) { if (t !== 'all') tags[t] = (tags[t] || 0) + 1; }); });
-    // A filter is only worth showing once it holds a few photos.
-    var known = Object.keys(CATEGORY_NAMES);
+    // Categories the owners made show as soon as they hold a photo. Leftover tags need a few.
+    var names = categoryNames();
+    var known = Object.keys(names);
     var tagList = known.concat(Object.keys(tags).filter(function (t) { return known.indexOf(t) === -1; }))
-      .filter(function (t) { return tags[t] >= 3; });
+      .filter(function (t) { return tags[t] >= (names[t] ? 1 : 3); });
     if (filterBox && tagList.length) {
       var toggle = filterBox.querySelector('.filter__toggle');
       var menu = filterBox.querySelector('.filter__menu');
@@ -347,7 +340,7 @@
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       };
       ['all'].concat(tagList).forEach(function (t) {
-        var name = t === 'all' ? 'All photos' : CATEGORY_NAMES[t] || titleCase(t);
+        var name = t === 'all' ? 'All photos' : names[t] || titleCase(t);
         var li = document.createElement('li');
         var b = document.createElement('button');
         b.type = 'button';

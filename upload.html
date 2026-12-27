@@ -2,172 +2,425 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="apple-mobile-web-app-title" content="Add Photos">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Add Photos | Ladoo and Lights</title>
+<title>Photo Manager | Ladoo and Lights</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/site/upload-icon-192.png">
 <link rel="apple-touch-icon" href="/assets/site/upload-icon-180.png">
 <link rel="manifest" href="/upload.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root { --red: #c40f0f; --ink: #1b0d0d; --muted: #5a4a4a; --line: #e6dcdc; --field: #7d6d6d; --surface: #f8f6f6; --gold: #d4af37; }
+:root { --red: #c40f0f; --red-dark: #a30c0c; --ink: #1b0d0d; --muted: #5a4a4a; --line: #e6dcdc; --field: #7d6d6d; --surface: #f8f6f6; --gold: #d4af37; --tabs: 4.25rem; --safe: env(safe-area-inset-bottom, 0px); }
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: #fff; font: 400 1.0625rem/1.55 "Manrope", system-ui, sans-serif; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 1.0625rem/1.5 "Manrope", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body.locked { overflow: hidden; }
 .hidden { display: none !important; }
-header { padding: max(1rem, env(safe-area-inset-top)) 1.25rem 1rem; border-bottom: 2px solid var(--gold); font-weight: 800; }
-main { max-width: 38rem; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
-h1 { margin: 0 0 .35rem; font-size: 1.9rem; line-height: 1.2; letter-spacing: -.02em; }
-h2 { margin: 2rem 0 .25rem; font-size: 1.2rem; }
-h1:focus { outline: none; }
-p { margin: .35rem 0 1rem; }
-.muted { color: var(--muted); font-size: .95rem; }
-button, .pick { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem 1.1rem; border: 1px solid var(--field); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; line-height: 1.3; cursor: pointer; }
-.big { width: 100%; min-height: 4rem; border-color: var(--red); background: var(--red); color: #fff; font-size: 1.15rem; }
-.big:hover { background: #a30c0c; }
-.big[disabled] { border-color: var(--field); background: var(--field); cursor: default; }
-.link { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: var(--red); text-decoration: underline; }
-:focus-visible, .pick:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
-.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-input[type=text], input[type=password] { width: 100%; min-height: 3rem; padding: .6rem .8rem; border: 1px solid var(--field); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; }
-label.field { display: block; margin: .75rem 0 .3rem; font-weight: 600; }
-fieldset { margin: 0; padding: 0; border: 0; }
-.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; }
-.cats label { display: flex; align-items: center; gap: .75rem; min-height: 3rem; border-bottom: 1px solid var(--line); cursor: pointer; }
-.cats input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--red); }
-.photos { margin: 1.25rem 0 0; padding: 0; list-style: none; }
-.photo { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
-.photo img { display: block; max-width: 100%; max-height: 65vh; background: var(--surface); }
-.frame { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
-.frame.is-open::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to right, transparent 0 calc(12.5% - 1px), rgba(255,255,255,.75) calc(12.5% - 1px) 12.5%), repeating-linear-gradient(to bottom, transparent 0 calc(12.5% - 1px), rgba(255,255,255,.75) calc(12.5% - 1px) 12.5%); }
-.photo__tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .75rem 0 .25rem; }
-.photo__tools button { padding: .5rem; }
-.photo__note { margin: .5rem 0 0; }
-.crop { padding: .75rem 1rem; background: var(--surface); }
-.crop label { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .75rem; min-height: 2.75rem; }
-.crop input { width: 100%; accent-color: var(--red); }
-.box { margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); background: var(--surface); }
-.box--bad { border-left-color: var(--red); }
-.box p:last-child { margin-bottom: 0; }
-progress { width: 100%; height: .75rem; accent-color: var(--red); }
+h1 { margin: 0 0 .3rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.02em; }
+h2 { margin: 0 0 .2rem; font-size: 1.2rem; line-height: 1.3; }
+h1:focus, h2:focus { outline: none; }
+p { margin: 0 0 1rem; }
 a { color: var(--red); }
-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.muted { color: var(--muted); font-size: .95rem; }
+button, .pick, select { min-height: 2.9rem; padding: .5rem 1rem; border: 1px solid var(--field); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; line-height: 1.25; }
+button, .pick { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-align: center; cursor: pointer; touch-action: manipulation; }
+button:hover, .pick:hover { background: var(--surface); }
+button:disabled { color: var(--field); border-color: var(--line); cursor: default; }
+.main { border-color: var(--red); background: var(--red); color: #fff; }
+.main:hover { background: var(--red-dark); }
+.main:disabled { border-color: var(--field); background: var(--field); color: #fff; }
+.big { width: 100%; min-height: 3.75rem; font-size: 1.1rem; }
+.link { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: var(--red); text-decoration: underline; }
+.link:hover { background: none; }
+.warn { color: var(--red); }
+:focus-visible, .pick:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pick { position: relative; overflow: hidden; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; cursor: pointer; }
+input[type=text], input[type=password] { width: 100%; min-height: 2.9rem; padding: .5rem .75rem; border: 1px solid var(--field); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; }
+input[type=checkbox] { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--red); }
+input[type=range] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--red); }
+.label { display: block; margin: 1rem 0 .3rem; font-weight: 700; }
+fieldset { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row > .grow { flex: 1 1 9rem; }
+.box { margin: 1rem 0; padding: .9rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); background: var(--surface); }
+.box p:last-child { margin: 0; }
+.box--bad { border-left-color: var(--red); }
+
+/* Frame: tabs along the bottom on phones, along the top on computers */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: calc(.7rem + env(safe-area-inset-top, 0px)) 1.1rem .7rem; border-bottom: 2px solid var(--gold); }
+.top strong { font-weight: 800; }
+.practice { padding: .5rem 1.1rem; background: var(--ink); color: #fff; font-size: .95rem; font-weight: 600; }
+main { max-width: 84rem; margin: 0 auto; padding: 1.4rem 1.1rem calc(var(--tabs) + 7rem + var(--safe)); }
+.narrow { max-width: 40rem; margin-inline: auto; }
+.tabs { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: var(--safe); border-top: 1px solid var(--line); background: #fff; }
+.tabs button { min-height: var(--tabs); flex-direction: column; gap: .15rem; border: 0; border-top: 3px solid transparent; font-size: .95rem; }
+.tabs button[aria-current] { border-top-color: var(--red); color: var(--red); }
+.tabs svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.bar { position: fixed; z-index: 21; inset: auto 0 calc(var(--tabs) + var(--safe)); padding: .6rem 1.1rem; border-top: 2px solid var(--gold); background: #fff; }
+.bar__in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: 84rem; margin: 0 auto; }
+.bar p { flex: 1 1 10rem; margin: 0; font-weight: 700; line-height: 1.3; }
+@media (min-width: 60rem) {
+  main { padding: 2rem 2rem 8rem; }
+  .top { padding-inline: 2rem; }
+  .tabs { position: sticky; top: 0; inset: 0 0 auto; display: flex; justify-content: center; gap: 1rem; border: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { flex-direction: row; min-height: 3.5rem; padding-inline: 1.5rem; border-top: 0; border-bottom: 3px solid transparent; font-size: 1.05rem; }
+  .tabs button[aria-current] { border-bottom-color: var(--red); }
+  .bar { bottom: 0; }
+  .bar p { flex: 1 1 auto; }
+}
+
+/* Photo grids */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.thumb { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: var(--line); aspect-ratio: 1; overflow: hidden; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+.thumb[aria-pressed=true] { outline: 4px solid var(--red); outline-offset: -4px; }
+.thumb[aria-pressed=true]::after { content: "\2713"; position: absolute; top: .4rem; right: .4rem; width: 1.7rem; height: 1.7rem; background: var(--red); color: #fff; line-height: 1.7rem; font-weight: 800; }
+.thumb[aria-pressed=true]:focus-visible { outline-color: var(--ink); }
+.thumb[aria-pressed=true] img { opacity: .75; }
+.thumb.drop { box-shadow: -6px 0 0 var(--red); overflow: visible; }
+.badge { position: absolute; left: 0; bottom: 0; padding: .1rem .45rem; background: #fff; color: var(--ink); font-size: .8rem; font-weight: 700; line-height: 1.5; }
+.tools { position: sticky; z-index: 5; top: 0; margin: .8rem -1.1rem 0; padding: .6rem 1.1rem; border-bottom: 1px solid var(--line); background: #fff; }
+.tools select { flex: 1 1 11rem; min-width: 0; }
+.more { margin: 1.25rem auto 0; display: flex; }
+@media (min-width: 40rem) { .grid { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem; } }
+@media (min-width: 60rem) { .tools { top: 3.55rem; margin-inline: 0; padding-inline: 0; } }
+
+/* New photos */
+.news { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.new { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem; align-items: start; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.new .thumb { aspect-ratio: auto; }
+.new .thumb img { height: auto; max-height: 11rem; object-fit: contain; }
+.new .row button { flex: 1 1 5rem; padding-inline: .6rem; }
+.new .label { margin-top: .6rem; }
+@media (min-width: 60rem) { #new-work { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; } #new-work > div { position: sticky; top: 5rem; } }
+
+/* Categories */
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.5rem; }
+.cats label, .check { display: flex; align-items: center; gap: .75rem; min-height: 2.9rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+
+.catlist { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cat { display: grid; gap: .5rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+.cat button { padding-inline: .9rem; }
+
+/* Website pages */
+.part { margin-top: 1.75rem; }
+.part__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .6rem; }
+.part__head p { margin: 0; }
+.spots { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.spots--slide > :first-child { grid-column: 1 / -1; }
+.spots--slide .thumb { aspect-ratio: 16 / 9; }
+.spots--tiles { grid-auto-rows: 24vw; grid-auto-flow: dense; }
+.spots--tiles .thumb { height: 100%; aspect-ratio: auto; }
+.spots--tiles .w2 { grid-column: span 2; }
+.spots--tiles .h2 { grid-row: span 2; }
+.spots--other .thumb { aspect-ratio: 4 / 3; }
+.placing .spots .thumb { outline: 3px dashed var(--red); outline-offset: -3px; }
+@media (min-width: 40rem) {
+  .spots { grid-template-columns: repeat(4, 1fr); }
+  .spots--slide > :first-child { grid-column: span 2; grid-row: span 2; }
+  .spots--tiles { grid-auto-rows: clamp(6rem, 13vw, 12rem); }
+}
+
+/* Panels: full screen on phones, along the right side on computers */
+dialog { padding: 0; border: 0; color: var(--ink); background: #fff; }
+dialog::backdrop { background: rgba(27, 13, 13, .6); }
+.sheet { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; overscroll-behavior: contain; }
+.sheet[open] { display: flex; flex-direction: column; }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: calc(.5rem + env(safe-area-inset-top, 0px)) 1.1rem .5rem; border-bottom: 1px solid var(--line); }
+.sheet__head h2 { margin: 0; }
+.sheet__body { flex: 1; overflow-y: auto; padding: 1rem 1.1rem 2rem; }
+.sheet__foot { display: flex; gap: .5rem; padding: .6rem 1.1rem calc(.6rem + var(--safe)); border-top: 1px solid var(--line); }
+.sheet__foot button { flex: 1; }
+.sheet__photo { display: block; max-width: 100%; max-height: 42vh; margin: 0 auto .8rem; background: var(--surface); }
+@media (min-width: 60rem) { .sheet { width: 32rem; margin-left: auto; } .sheet--wide { width: 58rem; } }
+.ask { width: min(27rem, 100% - 2rem); padding: 1.4rem; }
+.ask .row { margin-top: 1.25rem; }
+.ask .row button { flex: 1; }
+.wait { text-align: center; }
+progress { width: 100%; height: .75rem; accent-color: var(--red); }
+
+/* What shows in a spot */
+.views { display: flex; align-items: flex-end; justify-content: center; gap: .9rem; margin-bottom: .4rem; }
+.views figure { margin: 0; }
+.views figcaption { font-size: .9rem; color: var(--muted); text-align: center; }
+.view { position: relative; overflow: hidden; background: var(--line); cursor: grab; touch-action: none; }
+.view:active { cursor: grabbing; }
+.view img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.view i { position: absolute; left: 2%; bottom: 4%; width: 38%; height: 58%; background: rgba(255, 255, 255, .6); pointer-events: none; }
+
+/* Crop and rotate */
+.editor { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; background: #171010; color: #fff; }
+.editor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.editor button { border-color: #8f8080; background: #2a2020; color: #fff; }
+.editor button:hover { background: #3a2e2e; }
+.editor button.main { border-color: var(--red); background: var(--red); }
+.editor button[aria-pressed=true] { border-color: #fff; background: #fff; color: var(--ink); }
+.editor :focus-visible { outline-color: var(--gold); }
+.editor__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: calc(.5rem + env(safe-area-inset-top, 0px)) .8rem .5rem; }
+.editor__head h2 { margin: 0; font-size: 1.05rem; text-align: center; }
+.stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage canvas { position: absolute; }
+.cut { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 200vmax rgba(23, 16, 16, .66); cursor: move; }
+.cut::before, .cut::after { content: ""; position: absolute; pointer-events: none; border: 0 solid rgba(255, 255, 255, .55); }
+.cut::before { inset: 33.33% 0; border-width: 1px 0; }
+.cut::after { inset: 0 33.33%; border-width: 0 1px; }
+.editor .grip { position: absolute; z-index: 1; width: 3rem; height: 3rem; min-height: 0; padding: 0; border: 0; background: none; touch-action: none; }
+.grip::after { content: ""; width: 1.25rem; height: 1.25rem; border: 3px solid var(--red); border-radius: 50%; background: #fff; }
+.grip--n::after, .grip--s::after { width: 2rem; height: .7rem; border-radius: 1rem; }
+.grip--e::after, .grip--w::after { width: .7rem; height: 2rem; border-radius: 1rem; }
+.controls { max-width: 46rem; width: 100%; margin: 0 auto; padding: .6rem .8rem calc(.7rem + var(--safe)); }
+.controls .row { flex-wrap: nowrap; margin-bottom: .5rem; }
+.controls .row > button { flex: 1; padding-inline: .35rem; }
+.level { display: grid; grid-template-columns: auto 2.9rem 1fr 2.9rem 3.2rem; align-items: center; gap: .4rem; }
+.level button { padding: 0; font-size: 1.3rem; }
+.level output { text-align: right; font-variant-numeric: tabular-nums; }
+.editor .check { min-height: 2.5rem; border: 0; font-size: .95rem; }
+.controls .row--shapes { overflow-x: auto; }
+@media (max-width: 23rem) { .controls .row { flex-wrap: wrap; } .level { grid-template-columns: 2.9rem 1fr 2.9rem 3rem; } .level > label { grid-column: 1 / -1; } }
+/* Phones held sideways: controls move beside the photo */
+@media (max-height: 30rem) and (min-width: 34rem) {
+  .editor[open] { grid-template-columns: minmax(0, 1fr) 20rem; grid-template-rows: auto minmax(0, 1fr); }
+  .editor__head { grid-column: 1 / -1; }
+  .controls { overflow-y: auto; }
+}
 </style>
 </head>
 <body>
-<header>Ladoo and Lights</header>
+<header class="top"><strong>Ladoo and Lights</strong><button class="link" id="menu" type="button">More</button></header>
+<p id="practice" class="practice hidden" role="note">Practice mode. Try anything you like, nothing here changes the real website.</p>
+<nav class="tabs hidden" id="tabs" aria-label="Sections">
+  <button type="button" data-tab="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+  <button type="button" data-tab="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Gallery</button>
+  <button type="button" data-tab="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M9 9v10"/></svg>Website</button>
+</nav>
 <main>
+<div id="message" class="box narrow hidden" role="alert"></div>
 
-<section id="setup" class="hidden">
+<section id="setup" class="narrow hidden">
   <h1 tabindex="-1">One-time setup</h1>
   <p>Paste the access key for this phone or computer. You only do this once.</p>
   <form id="setup-form">
-    <label class="field" for="key">Access key</label>
+    <label class="label" for="key">Access key</label>
     <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
     <p class="muted">The key stays on this device. Never text or email it to anyone.</p>
-    <button class="big" type="submit">Save key</button>
+    <button class="main big" type="submit">Save key</button>
   </form>
+  <p><a href="upload.html?practice">Try it without a key</a></p>
 </section>
 
-<section id="choose" class="hidden">
-  <h1 tabindex="-1">Add photos</h1>
-  <p>Choose your photos, check them, then put them on the website.</p>
-  <label class="big pick"><input id="files" type="file" accept="image/*" multiple>Choose photos</label>
+<section id="loading" class="narrow wait hidden"><h1 tabindex="-1">Getting your photos</h1><p class="muted">This takes a few seconds.</p></section>
+<section id="failed" class="narrow hidden"><h1 tabindex="-1">Your photos did not load</h1><p>Nothing on the website has changed.</p><button class="main big" type="button" id="retry">Try again</button></section>
 
-  <div id="work" class="hidden">
-    <ul class="photos" id="photos" aria-label="Chosen photos"></ul>
-    <fieldset>
-      <legend><h2>What kind of event was it?</h2></legend>
-      <p class="muted">Pick at least one. It applies to all of these photos.</p>
-      <div class="cats" id="cats"></div>
-    </fieldset>
-    <p class="box">These photos will be public. Please ask first if guests or children can be recognized.</p>
-    <button class="big" id="go" type="button">Put photos on the website</button>
+<section id="add" class="hidden">
+  <div class="narrow" id="add-top">
+    <h1 tabindex="-1">Add photos</h1>
+    <p>Choose photos, check them, then put them in the gallery.</p>
+    <label class="main big pick">Choose photos<input id="files" type="file" accept="image/*" multiple></label>
   </div>
-
-  <div id="last" class="box hidden">
-    <p><strong id="last-text"></strong></p>
-    <button id="undo" type="button">Take them back off</button>
+  <div id="new-work" class="hidden">
+    <ul class="news" id="news" aria-label="Chosen photos"></ul>
+    <div>
+      <fieldset><legend>Categories</legend>
+        <p class="muted">Pick at least one. It applies to all of these photos, and you can change it later.</p>
+        <div class="cats" id="new-cats"></div></fieldset>
+      <button type="button" class="link" id="cats-edit-2">Add or remove categories</button>
+      <label class="label" for="where">Where in the gallery?</label>
+      <select id="where"><option value="top">At the top, for your best photos</option><option value="mid">After the first 12 photos</option><option value="end">At the end</option></select>
+      <p class="box">These photos will be public. Please ask first if guests or children can be recognized.</p>
+      <button class="main big" id="go" type="button">Publish</button>
+    </div>
   </div>
 </section>
 
-<section id="busy" class="hidden">
-  <h1 tabindex="-1">Adding your photos</h1>
-  <p id="busy-text"></p>
-  <progress id="bar" max="1" value="0" aria-label="Progress"></progress>
-  <p class="muted">Please keep this page open.</p>
+<section id="gallery" class="hidden">
+  <h1 tabindex="-1">Gallery</h1>
+  <p class="muted" id="gallery-help"></p>
+  <div class="tools"><div class="row">
+    <select id="filter" aria-label="Show"></select>
+    <button type="button" id="select">Select</button>
+    <button type="button" id="cats-edit">Edit categories</button>
+  </div>
+  <div class="row hidden" id="picked" style="margin-top:.5rem">
+    <button type="button" class="grow" data-many="move">Move</button>
+    <button type="button" class="grow" data-many="tag">Change categories</button>
+    <button type="button" class="grow warn" data-many="remove">Remove</button>
+  </div>
+  <div class="row hidden" id="moving" style="margin-top:.5rem">
+    <button type="button" class="grow" data-move="top">To the top</button>
+    <button type="button" class="grow" data-move="end">To the end</button>
+    <button type="button" class="grow" data-move="cancel">Cancel</button>
+  </div></div>
+  <ul class="grid" id="grid" aria-label="Gallery photos"></ul>
+  <button type="button" class="more" id="more">Show more photos</button>
 </section>
 
-<section id="done" class="hidden">
-  <h1 tabindex="-1" id="done-title"></h1>
-  <p id="done-text"></p>
-  <button class="big" id="again" type="button">Add more photos</button>
-  <p><a href="gallery.html">See the gallery</a></p>
+<section id="site" class="hidden">
+  <h1 tabindex="-1">Website photos</h1>
+  <p class="muted" id="site-help">Tap a photo to replace it, move it, or choose which part shows.</p>
+  <div class="row"><select id="page" aria-label="Page"></select><button type="button" class="hidden" id="unplace">Cancel</button></div>
+  <div id="parts"></div>
 </section>
-
-<div id="message" class="box box--bad hidden" role="alert"></div>
-<footer id="foot" class="hidden"><button class="link" id="forget" type="button">Remove the access key from this device</button></footer>
 </main>
 
+<div class="bar hidden" id="bar" role="region" aria-label="Changes"><div class="bar__in">
+  <p id="bar-text" role="status"></p>
+  <button type="button" id="back">Undo</button>
+  <button type="button" class="main" id="publish">Publish</button>
+</div></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog class="sheet sheet--wide" id="picker" aria-labelledby="picker-title"></dialog>
+<dialog class="ask" id="ask" aria-labelledby="ask-title"></dialog>
+<dialog class="ask wait" id="busy" aria-labelledby="busy-title"><h2 id="busy-title" tabindex="-1">Publishing</h2><p id="busy-text" role="status"></p><progress id="busy-bar" max="1" value="0" aria-label="Progress"></progress><p class="muted">Please keep this page open.</p></dialog>
+
+<dialog class="editor" id="editor" aria-labelledby="editor-title">
+  <div class="editor__head"><button type="button" id="ed-cancel">Cancel</button><h2 id="editor-title">Crop and rotate</h2><button type="button" class="main" id="ed-done">Done</button></div>
+  <div class="stage" id="stage"><canvas id="ed-canvas" role="img" aria-label="The photo you are editing"></canvas><div class="cut" id="cut" tabindex="0" role="group" aria-label="Crop area. Arrow keys move it."></div></div>
+  <div class="controls">
+    <div class="row"><button type="button" id="ed-left"><span aria-hidden="true">&#8634;</span> Turn left</button><button type="button" id="ed-right"><span aria-hidden="true">&#8635;</span> Turn right</button><button type="button" id="ed-reset">Start over</button></div>
+    <div class="row row--shapes" id="shapes" role="group" aria-label="Shape"></div>
+    <div class="level"><label for="ed-tilt">Straighten</label><button type="button" id="ed-less" aria-label="Tilt left a little">&minus;</button><input type="range" id="ed-tilt" min="-15" max="15" step="0.5"><button type="button" id="ed-more" aria-label="Tilt right a little">+</button><output id="ed-deg" for="ed-tilt"></output></div>
+    <label class="check" id="ed-bars-row"><input type="checkbox" id="ed-bars"> Trim the empty bars at the edges</label>
+    <label class="check"><input type="checkbox" id="ed-mark"> Put our name in the corner</label>
+  </div>
+</dialog>
 <script>
 (function () {
   'use strict';
   var REPO = 'https://api.github.com/repos/Nrsarip/ladoo-lights';
-  var KEY = 'll_upload_key', LAST = 'll_upload_last';
+  var KEY = 'll_upload_key';
   var START = '<!-- AUTOGALLERY:START -->', END = '<!-- AUTOGALLERY:END -->';
-  var MAX_SIDE = 1600, MAX_BYTES = 500 * 1024, MAX_PHOTOS = 20;
-  // Keep in step with CATEGORY_NAMES in site.js.
+  var MAX_SIDE = 1600, MAX_BYTES = 500 * 1024, BIG_SIDE = 2400, BIG_BYTES = 700 * 1024, MAX_PHOTOS = 20, PAGE = 48;
+  // Commits made here start with this, so "Undo the last publish" knows which are safe to undo.
+  var MARK = 'Photos: ';
+  // Category names in menu order. The real list is read from gallery.html.
   var CATS = {
     'weddings': 'Weddings and Receptions', 'home-functions': 'Home Functions', 'pujas': 'Pujas',
     'stages-and-backdrops': 'Stages and Backdrops', 'garlands': 'Garlands',
     'tables-and-welcome': 'Tables and Welcome Displays', 'outdoor-events': 'Outdoor Events',
     'cultural-events': 'Cultural Events', 'birthdays-and-graduations': 'Birthdays and Graduations'
   };
-  var $ = function (id) { return document.getElementById(id); };
-  var photos = [], working = false;
+  // Photo spots per page: [title, note, selector, layout, can be refreshed].
+  var PAGES = {
+    'index.html': ['Homepage', [
+      ['Slideshow', 'The large photos at the very top. The first one shows first.', '.slide img', 'slide', true],
+      ['Recent Masterpieces', 'The photo wall in the middle of the page.', '#featured-photos img', 'tiles', true],
+      ['Other photos', 'These sit next to text, so pick photos that match it.', '.pair img, .expertise .tile__img img, .contact-bento__photo img', 'other']]],
+    'services.html': ['Services', [['Photos on this page', '', '.services-bento__links img, .pair img, .cta-bento img', 'other']]],
+    'aboutus.html': ['About us', [['Photos on this page', '', '.about-bento img, .pair img, .tile__img img, .tile--photo:not(.about-bento__tall) img', 'other']]],
+    'gallery.html': ['Gallery page', [['Photos on this page', 'The banner at the top and the photo at the bottom.', '.banner > img, .cta-bento img', 'other']]],
+    'FAQ.html': ['Questions page', [['Photos on this page', '', '.banner > img, .cta-bento img', 'other']]]
+  };
+  // Shape of each kind of spot on a computer and on a phone, and the photo width and height it needs.
+  var KINDS = {
+    slide: { c: [16, 9], p: [13, 16], w: 1000, h: 600, wide: true, panel: true },
+    banner: { c: [21, 9], p: [3, 4], w: 1000, h: 600, wide: true, panel: true },
+    w2h2: { c: [10, 9], p: [20, 21], w: 800, h: 600 },
+    w2: { c: [16, 7], p: [2, 1], w: 600, h: 300, wide: true },
+    h2: { c: [5, 9], p: [5, 11], w: 300, h: 440, tall: true },
+    one: { c: [10, 9], p: [10, 11], w: 256, h: 256 },
+    pair: { c: [5, 4], p: [5, 4], w: 500, h: 400 },
+    square: { c: [1, 1], p: [1, 1], w: 300, h: 300 },
+    card: { c: [4, 5], p: [4, 5], w: 360, h: 450 },
+    other: { c: [4, 3], p: [4, 3], w: 340, h: 256 }
+  };
+  var PRACTICE = /[?&]practice\b/.test(location.search) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
+  var $ = function (id) { return document.getElementById(id); };
+  var base = null;      // page texts as they are on the website
+  var work = null;      // { cards, spots, erase } with changes not published yet
+  var steps = [];       // earlier versions of work, for Undo
+  var files = {};       // path -> { blob, url } for pictures made on this device
+  var news = [];        // photos chosen on the Add tab
+  var spotsOf = {};     // page -> list of spots found in it
+  var working = false, tab = 'add', shown = PAGE, selecting = false, picked = new Set(), movingIds = null, placing = null, serial = 0;
+
+  /* ---------- Small helpers ---------- */
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-
-  function show(id) {
-    ['setup', 'choose', 'busy', 'done'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
-    $('foot').classList.toggle('hidden', id === 'setup' || id === 'busy');
-    say('');
-    if (id === 'choose') showLast();
-    window.scrollTo(0, 0);
-    $(id).querySelector('h1').focus({ preventScroll: true });
+  function count(n) { return n === 1 ? '1 photo' : n + ' photos'; }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function el(tag, props, kids) {
+    var e = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) { if (k in e && k !== 'list' && k !== 'role') e[k] = props[k]; else e.setAttribute(k, props[k]); });
+    (kids || []).forEach(function (k) { if (k || k === 0) e.append(k); });
+    return e;
   }
-  function say(text) {
+  function btn(text, fn, cls) { return el('button', { type: 'button', textContent: text, className: cls || '', onclick: fn }); }
+  function say(text, good) {
     $('message').textContent = text;
     $('message').classList.toggle('hidden', !text);
+    $('message').classList.toggle('box--bad', !good);
     if (text) $('message').scrollIntoView({ block: 'center' });
   }
-  function count(n) { return n === 1 ? '1 photo' : n + ' photos'; }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function stamp() { return new Date().toISOString().slice(0, 19).replace(/\D/g, '') + '-' + (++serial); }
+  function open(dialog) { dialog.showModal(); document.body.classList.add('locked'); }
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('close', function () { if (!document.querySelector('dialog[open]')) document.body.classList.remove('locked'); });
+  });
+  $('busy').addEventListener('cancel', function (e) { e.preventDefault(); });
 
-  /* ---------- Automatic fixes ---------- */
-
-  // Small grayscale copy of the photo to measure.
-  function sample(img, side) {
-    var s = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
-    var c = document.createElement('canvas');
-    c.width = Math.max(8, Math.round(img.naturalWidth * s));
-    c.height = Math.max(8, Math.round(img.naturalHeight * s));
-    var x = c.getContext('2d', { willReadFrequently: true });
-    x.imageSmoothingQuality = 'high';
-    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-    x.drawImage(img, 0, 0, c.width, c.height);
-    var d = x.getImageData(0, 0, c.width, c.height).data, g = new Float32Array(c.width * c.height);
-    for (var i = 0; i < g.length; i++) g[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2];
-    return { g: g, w: c.width, h: c.height };
+  // Runs done once when the dialog closes, however it was closed, without waiting for the browser's close event.
+  function whenClosed(d, done) {
+    var over = false;
+    function end() { if (over) return; over = true; if (d.open) d.close(); done(); }
+    d.onclose = function () { if (!d.open) end(); };
+    return end;
   }
 
+  // A yes or no question. Resolves to null for no, or { checked } for yes.
+  function ask(title, text, yes, check) {
+    return new Promise(function (ok) {
+      var d = $('ask'), box = check && el('input', { type: 'checkbox' }), answer = null, end = whenClosed(d, function () { ok(answer); });
+      d.replaceChildren(el('h2', { id: 'ask-title', textContent: title }), el('p', { textContent: text }),
+        check ? el('label', { className: 'check' }, [box, el('span', { textContent: check })]) : '',
+        el('div', { className: 'row' }, [
+          btn('Cancel', end),
+          btn(yes, function () { answer = { checked: !!box && box.checked }; end(); }, 'main')]));
+      open(d);
+    });
+  }
+
+  /* ---------- Photo measuring and drawing ---------- */
+  function width(s) { return s.naturalWidth || s.width; }
+  function height(s) { return s.naturalHeight || s.height; }
+
+  // Small grayscale copy to measure.
+  function sample(img, w, h) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingQuality = 'high';
+    x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+    x.drawImage(img, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data, g = new Float32Array(w * h);
+    for (var i = 0; i < g.length; i++) g[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2];
+    return { g: g, w: w, h: h };
+  }
+  // Fingerprint of a photo, so the same picture is not used twice on the homepage.
+  function fingerprint(img) {
+    var s = sample(img, 9, 8), bits = [];
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) bits.push(s.g[y * 9 + x] > s.g[y * 9 + x + 1]);
+    return bits;
+  }
+  function alike(a, b) { var n = 0; for (var i = 0; i < 64; i++) if (a[i] !== b[i]) n++; return n <= 12; }
+
   // Solid black or white bars around the photo, as fractions of each side.
-  function findBars(s) {
+  function findBars(img) {
+    var k = Math.min(1, 700 / Math.max(width(img), height(img)));
+    var s = sample(img, Math.max(8, Math.round(width(img) * k)), Math.max(8, Math.round(height(img) * k)));
     function plain(i, vertical) {
       var n = vertical ? s.h : s.w, lo = 255, hi = 0;
       for (var k = 0; k < n; k++) {
@@ -198,155 +451,225 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
     return [(w * cos - h * sin) / c2, (h * cos - w * sin) / c2];
   }
 
-  /* ---------- Drawing ---------- */
   var NONE = { l: 0, t: 0, r: 0, b: 0 };
+  function recipe(img, url) {
+    var bars = findBars(img), k = Math.min(1, 1400 / Math.max(width(img), height(img)));
+    var small = document.createElement('canvas');
+    small.width = Math.max(1, Math.round(width(img) * k)); small.height = Math.max(1, Math.round(height(img) * k));
+    small.getContext('2d').drawImage(img, 0, 0, small.width, small.height);
+    return { img: img, small: small, url: url, bars: bars, trim: hasBars(bars), tilt: 0, turn: 0, crop: { l: 0, t: 0, r: 0, b: 0 }, mark: true, alt: '' };
+  }
+  function hasBars(b) { return b.l + b.r + b.t + b.b > 0; }
 
-  function draw(p, maxSide) {
-    var bars = p.auto ? p.bars : NONE, tilt = p.tilt, W = p.img.naturalWidth, H = p.img.naturalHeight;
-    var bx = W * bars.l, by = H * bars.t, bw = W * (1 - bars.l - bars.r), bh = H * (1 - bars.t - bars.b);
-    var size = inside(bw, bh, tilt);
-    if (p.turn % 2) size.reverse();
-    var cw = size[0] * (1 - (p.crop.l + p.crop.r) / 100), ch = size[1] * (1 - (p.crop.t + p.crop.b) / 100);
+  // Size of the photo after trimming, turning and straightening, before the crop.
+  function frame(p, src) {
+    var b = p.trim ? p.bars : NONE, W = width(src), H = height(src);
+    var o = { bx: W * b.l, by: H * b.t, bw: W * (1 - b.l - b.r), bh: H * (1 - b.t - b.b) };
+    var s = inside(o.bw, o.bh, p.tilt);
+    if (p.turn % 2) s.reverse();
+    o.w = s[0]; o.h = s[1];
+    return o;
+  }
+  function draw(p, maxSide, src, crop, mark, c) {
+    var f = frame(p, src), cw = f.w * (1 - crop.l - crop.r), ch = f.h * (1 - crop.t - crop.b);
     var s = Math.min(1, maxSide / Math.max(cw, ch));
-    var c = document.createElement('canvas');
-    c.width = Math.max(2, Math.floor(cw * s / 2) * 2);
-    c.height = Math.max(2, Math.floor(ch * s / 2) * 2);
+    c = c || document.createElement('canvas');
+    c.width = Math.max(2, Math.floor(cw * s / 2 + .01) * 2);
+    c.height = Math.max(2, Math.floor(ch * s / 2 + .01) * 2);
     var x = c.getContext('2d');
     x.imageSmoothingQuality = 'high';
     x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
     x.save();
-    x.translate((size[0] / 2 - size[0] * p.crop.l / 100) * s, (size[1] / 2 - size[1] * p.crop.t / 100) * s);
-    x.rotate((p.turn * 90 + tilt) * Math.PI / 180);
-    x.drawImage(p.img, bx, by, bw, bh, -bw * s / 2, -bh * s / 2, bw * s, bh * s);
+    x.translate((f.w / 2 - f.w * crop.l) * s, (f.h / 2 - f.h * crop.t) * s);
+    x.rotate((p.turn * 90 + p.tilt) * Math.PI / 180);
+    x.drawImage(src, f.bx, f.by, f.bw, f.bh, -f.bw * s / 2, -f.bh * s / 2, f.bw * s, f.bh * s);
     x.restore();
-    var f = Math.max(12, Math.round(Math.min(c.width, c.height * 1.3) / 24)), pad = Math.round(f * .8);
-    x.font = '600 ' + f + 'px Manrope, sans-serif';
-    x.textAlign = 'right';
-    x.fillStyle = 'rgba(255,255,255,.8)';
-    x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = Math.max(2, f / 5);
-    x.fillText('Ladoo and Lights', c.width - pad, c.height - pad);
+    if (mark) {
+      var z = Math.max(12, Math.round(Math.min(c.width, c.height * 1.3) / 24)), pad = Math.round(z * .8);
+      x.font = '600 ' + z + 'px Manrope, sans-serif';
+      x.textAlign = 'right';
+      x.fillStyle = 'rgba(255,255,255,.8)';
+      x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = Math.max(2, z / 5);
+      x.fillText('Ladoo and Lights', c.width - pad, c.height - pad);
+    }
     return c;
   }
   function toJpeg(canvas, q) {
     return new Promise(function (ok, no) {
-      canvas.toBlob(function (b) { if (b) ok(b); else no(new Error('This photo could not be saved.')); }, 'image/jpeg', q);
+      canvas.toBlob(function (b) { if (b) ok(b); else no(new Problem('This photo could not be saved.')); }, 'image/jpeg', q);
     });
   }
-  async function finish(p) {
-    var c = draw(p, MAX_SIDE), q = .86, b = await toJpeg(c, q);
-    while (b.size > MAX_BYTES && q > .5) { q -= .08; b = await toJpeg(c, q); }
+  async function finish(p, side, bytes) {
+    var c = draw(p, side, p.img, p.crop, p.mark), q = .86, b = await toJpeg(c, q);
+    while (b.size > bytes && q > .5) { q -= .08; b = await toJpeg(c, q); }
     var out = { blob: b, w: c.width, h: c.height };
     c.width = c.height = 0; // frees memory on phones
     return out;
   }
-
-  /* ---------- Choosing and checking ---------- */
-  function open(file) {
+  function keep(path, blob) { files[path] = { blob: blob, url: URL.createObjectURL(blob) }; return path; }
+  function loadImage(url) {
     return new Promise(function (ok, no) {
-      var img = new Image(), url = URL.createObjectURL(file);
-      img.onload = function () { ok({ img: img, url: url }); };
-      img.onerror = function () { URL.revokeObjectURL(url); no(new Error('unreadable')); };
+      var img = new Image();
+      img.onload = function () { ok(img); };
+      img.onerror = function () { no(new Problem('This photo could not be opened.')); };
       img.src = url;
     });
   }
-
-  $('files').addEventListener('change', async function () {
-    var files = Array.prototype.slice.call(this.files), bad = [], small = 0;
-    this.value = '';
-    say('');
-    if (photos.length + files.length > MAX_PHOTOS) {
-      files = files.slice(0, Math.max(0, MAX_PHOTOS - photos.length));
-      bad.push('You can add ' + MAX_PHOTOS + ' photos at a time, so some were left out.');
-    }
-    if (document.fonts) try { await document.fonts.load('600 24px Manrope'); } catch (e) { /* system font */ }
-    for (var i = 0; i < files.length; i++) {
-      try {
-        var o = await open(files[i]), bars = findBars(sample(o.img, 700));
-        var p = { img: o.img, url: o.url, bars: bars, tilt: 0, turn: 0, auto: true, crop: { l: 0, t: 0, r: 0, b: 0 }, alt: '' };
-        photos.push(p);
-        addRow(p);
-        if (Math.max(o.img.naturalWidth, o.img.naturalHeight) < 1000) small++;
-      } catch (e) { bad.push('"' + files[i].name + '" could not be opened. Try saving it as a JPEG first.'); }
-    }
-    refresh();
-    if (small) bad.push(count(small) + (small === 1 ? ' is' : ' are') + ' small and may look blurry. Use the original from the phone or camera if you have it.');
-    if (bad.length) say(bad.join(' '));
-  });
-
-  function el(tag, props, kids) {
-    var e = Object.assign(document.createElement(tag), props || {});
-    (kids || []).forEach(function (k) { e.append(k); });
-    return e;
+  async function openFile(file) {
+    var url = URL.createObjectURL(file);
+    try { return recipe(await loadImage(url), url); } catch (e) { URL.revokeObjectURL(url); throw e; }
   }
 
-  function addRow(p) {
-    var img = el('img', { alt: 'Preview of the photo' }), note = el('p', { className: 'muted photo__note' });
-    note.setAttribute('role', 'status');
-    var frame = el('div', { className: 'frame' }, [img]);
-    var autoBtn = el('button', { type: 'button', className: 'link' });
-    var crop = el('div', { className: 'crop hidden' });
-    function paint() {
-      var c = draw(p, 900);
-      img.src = c.toDataURL('image/jpeg', .8);
-      c.width = c.height = 0;
-      var had = p.bars.l + p.bars.r + p.bars.t + p.bars.b > 0;
-      note.textContent = !had ? '' : p.auto ? 'We trimmed the empty bars off the edges.' : 'Showing the whole photo.';
-      autoBtn.textContent = p.auto ? 'Undo the trim' : 'Trim the bars';
-      autoBtn.classList.toggle('hidden', !had);
-    }
-    var tools = el('div', { className: 'photo__tools' });
-    var rotate = el('button', { type: 'button', textContent: 'Rotate' });
-    var cropBtn = el('button', { type: 'button', textContent: 'Adjust' });
-    var remove = el('button', { type: 'button', textContent: 'Remove' });
-    cropBtn.setAttribute('aria-expanded', 'false');
-    rotate.onclick = function () {
-      p.turn = (p.turn + 1) % 4;
-      p.crop = { l: p.crop.b, t: p.crop.l, r: p.crop.t, b: p.crop.r };
-      sliders(); paint();
-    };
-    cropBtn.onclick = function () {
-      var open = !crop.classList.toggle('hidden');
-      cropBtn.setAttribute('aria-expanded', String(open));
-      frame.classList.toggle('is-open', open);
-    };
-    remove.onclick = function () {
-      URL.revokeObjectURL(p.url);
-      photos.splice(photos.indexOf(p), 1);
-      li.remove(); refresh();
-      $('files').focus();
-    };
-    autoBtn.onclick = function () { p.auto = !p.auto; paint(); };
-    tools.append(rotate, cropBtn, remove);
-    function sliders() {
-      crop.textContent = '';
-      var t = el('input', { type: 'range', min: -10, max: 10, step: .5, value: p.tilt });
-      t.oninput = function () { p.tilt = Number(t.value); paint(); };
-      crop.append(el('label', {}, ['Straighten', t]), el('p', { className: 'muted', textContent: 'Trim each side:' }));
-      [['l', 'Left'], ['r', 'Right'], ['t', 'Top'], ['b', 'Bottom']].forEach(function (d) {
-        var r = el('input', { type: 'range', min: 0, max: 45, value: p.crop[d[0]] });
-        r.oninput = function () { p.crop[d[0]] = Number(r.value); paint(); };
-        crop.append(el('label', {}, [d[1], r]));
+  // A photo published a minute ago may not be on the live website yet, so ask GitHub for it.
+  async function fromGitHub(path) {
+    if (PRACTICE || files[path]) return files[path] && files[path].url;
+    try {
+      var r = await fetch(REPO + '/contents/' + path.split('/').map(encodeURIComponent).join('/'), { headers: { Authorization: 'Bearer ' + read(KEY), Accept: 'application/vnd.github.raw+json' } });
+      if (!r.ok) return null;
+      return files[path] ? files[path].url : files[keep(path, await r.blob())].url;
+    } catch (e) { return null; }
+  }
+  function address(path) { return files[path] ? files[path].url : path; }
+  function photo(path, props) {
+    var img = el('img', Object.assign({ alt: '', loading: 'lazy', decoding: 'async' }, props));
+    img.onerror = async function () { img.onerror = null; var u = await fromGitHub(path); if (u) img.src = u; };
+    img.src = address(path);
+    return img;
+  }
+  async function loadPath(path) {
+    try { return await loadImage(address(path)); } catch (e) { var u = await fromGitHub(path); if (!u) throw e; return loadImage(u); }
+  }
+
+  /* ---------- Reading and writing the pages ---------- */
+  function unescapeText(t) { return new DOMParser().parseFromString('<i title="' + t + '"></i>', 'text/html').querySelector('i').title; }
+  // Plain ASCII, because the older admin page can only read that.
+  function safe(t) {
+    return Array.from(t).map(function (ch) {
+      var n = ch.codePointAt(0);
+      return n < 32 ? ' ' : n > 126 || '&<>"'.indexOf(ch) !== -1 ? '&#' + n + ';' : ch;
+    }).join('');
+  }
+  function get(tag, name) { var m = tag.match(new RegExp('\\s' + name + '="([^"]*)"')); return m ? m[1] : null; }
+  function set(tag, name, value) {
+    var re = new RegExp('\\s' + name + '="[^"]*"');
+    if (value === null) return tag.replace(re, '');
+    var text = ' ' + name + '="' + value + '"';
+    return re.test(tag) ? tag.replace(re, function () { return text; }) : tag.replace(/\s*\/?>$/, function (e) { return text + e; });
+  }
+  function split(text) {
+    var a = text.split(START), b = text.split(END);
+    if (a.length !== 2 || b.length !== 2 || text.indexOf(START) > text.indexOf(END)) throw new Problem('The gallery page looks damaged, so nothing was changed. Please ask for help.');
+    return { before: a[0], cards: a[1].split(END)[0], after: b[1] };
+  }
+  // The page without its gallery cards, which are handled separately.
+  function shell(file, text) {
+    if (file !== 'gallery.html') return text;
+    var s = split(text);
+    return s.before + START + END + s.after;
+  }
+  function parseCards(text) {
+    var inner = split(text).cards, list = inner.match(/<div class="break-inside-avoid"[\s\S]*?<\/div>/g) || [], seen = {};
+    if (inner.replace(/<div class="break-inside-avoid"[\s\S]*?<\/div>/g, '').trim()) throw new Problem('The gallery page has something unexpected in it, so nothing was changed. Please ask for help.');
+    return list.map(function (raw) {
+      var tag = raw.match(/<img\b[^>]*>/)[0], src = unescapeText(get(tag, 'src'));
+      seen[src] = (seen[src] || 0) + 1;
+      return {
+        id: src + (seen[src] > 1 ? '#' + seen[src] : ''), raw: raw, src: src, alt: unescapeText(get(tag, 'alt') || ''),
+        w: Number(get(tag, 'width')), h: Number(get(tag, 'height')), spare: get(tag, 'data-fallback'),
+        tags: (raw.match(/data-category="([^"]*)"/) || ['', ''])[1].split(/\s+/).filter(function (t) { return t && t !== 'all'; })
+      };
+    });
+  }
+  function cardText(c) {
+    if (c.raw && !c.changed) return c.raw;
+    return '<div class="break-inside-avoid" data-category="' + ['all'].concat(c.tags).join(' ') + '"><img src="' + safe(c.src) + '" alt="' + safe(c.alt) +
+      '" width="' + c.w + '" height="' + c.h + '" decoding="async"' + (c.spare ? ' data-fallback="' + c.spare + '"' : '') + '></div>';
+  }
+  var CATS_RE = /(<script type="application\/json" id="gallery-categories">)([\s\S]*?)(<\/script>)/;
+  function parseCats(text) {
+    var m = text.match(CATS_RE);
+    try { return m ? JSON.parse(m[2]) : CATS; } catch (e) { return CATS; }
+  }
+  function writeCats(text) {
+    if (JSON.stringify(work.cats) === JSON.stringify(parseCats(base['gallery.html']))) return text;
+    if (!CATS_RE.test(text)) throw new Problem('The category list could not be found on the gallery page. Please ask for help.');
+    var json = JSON.stringify(work.cats).replace(/[<>&\u007f-\uffff]/g, function (c) { return '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4); });
+    return text.replace(CATS_RE, function (all, a, b, c) { return a + json + c; });
+  }
+  function kindOf(img) {
+    var t = img.closest('.tile, .slide, .banner, .pair__main, .pair__sub'), c = t ? t.classList : { contains: function () { return false; } };
+    if (c.contains('slide')) return 'slide';
+    if (c.contains('banner')) return 'banner';
+    if (c.contains('pair__main')) return 'pair';
+    if (c.contains('pair__sub')) return 'square';
+    if (img.closest('.expertise')) return 'card';
+    if (!img.closest('#featured-photos')) return 'other';
+    return c.contains('w2') ? (c.contains('h2') ? 'w2h2' : 'w2') : c.contains('h2') ? 'h2' : 'one';
+  }
+  function parseSpots(file, text) {
+    text = shell(file, text);
+    var tags = text.match(/<img\b[^>]*>/g) || [], doc = new DOMParser().parseFromString(text, 'text/html'), imgs = Array.from(doc.querySelectorAll('img')), list = [];
+    if (tags.length !== imgs.length) throw new Problem('The ' + PAGES[file][0] + ' could not be read. Please ask for help.');
+    PAGES[file][1].forEach(function (part, i) {
+      doc.querySelectorAll(part[2]).forEach(function (img) {
+        var n = imgs.indexOf(img), pos = (img.getAttribute('style') || '').match(/object-position:\s*([\d.]+)% ([\d.]+)%/), kind = kindOf(img);
+        var holder = img.closest('.slide, .banner'), name = holder && (holder.className.match(/\b(?:slide|banner)--[\w-]+/) || [''])[0];
+        list.push({ id: file + '#' + n, file: file, n: n, part: i, kind: kind, total: imgs.length, silent: img.getAttribute('alt') === '',
+          start: { src: img.getAttribute('src') || img.getAttribute('data-src'), alt: img.getAttribute('alt') || '', w: Number(img.getAttribute('width')), h: Number(img.getAttribute('height')),
+            pos: pos ? [Number(pos[1]), Number(pos[2])] : null, name: name || '' } });
       });
+    });
+    return list;
+  }
+  function now(spot) { return work.spots[spot.id] || spot.start; }
+  function defaultPos(spot) { return PAGES[spot.file][1][spot.part][3] === 'tiles' ? [100, 50] : [50, 50]; }
+
+  function writeSpots(file, text) {
+    var cardsPart = file === 'gallery.html' ? split(text).cards : '', out = shell(file, text);
+    var found = Array.from(out.matchAll(/<img\b[^>]*>/g)).map(function (m) { return { at: m.index, tag: m[0] }; });
+    // From the end to the start, so earlier positions stay correct.
+    spotsOf[file].slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (spot) {
+      var v = work.spots[spot.id];
+      if (!v) return;
+      if (found.length !== spot.total) throw new Problem('The ' + PAGES[file][0] + ' was changed by someone else. Please refresh this page and try again.');
+      var f = found[spot.n], tag = f.tag, before = out.slice(0, f.at);
+      tag = set(tag, get(tag, 'data-src') !== null ? 'data-src' : 'src', safe(v.src));
+      if (!spot.silent) tag = set(tag, 'alt', safe(v.alt));
+      tag = set(set(set(tag, 'width', v.w), 'height', v.h), 'data-fallback', null);
+      tag = set(tag, 'style', v.pos ? 'object-position:' + v.pos[0] + '% ' + v.pos[1] + '%' : null);
+      if (spot.kind === 'slide' || spot.kind === 'banner') {
+        // The named styles in site.css shift one particular photo, so the name has to travel with it.
+        var at = before.lastIndexOf('class="' + spot.kind), end = before.indexOf('"', at + 7);
+        var cls = before.slice(at + 7, end).replace(/\s*\b(slide|banner)--[\w-]+/g, '').split(/\s+/);
+        if (v.name) cls.splice(1, 0, v.name);
+        before = before.slice(0, at + 7) + cls.join(' ') + before.slice(end);
+      }
+      out = before + tag + out.slice(f.at + f.tag.length);
+    });
+    if (file === 'index.html') {
+      var first = out.match(/<div class="slide\b[^>]*><img\b[^>]*>/);
+      if (first) {
+        var src = get(first[0].match(/<img\b[^>]*>/)[0], 'src'), type = /\.avif$/.test(src) ? 'image/avif' : /\.png$/.test(src) ? 'image/png' : /\.webp$/.test(src) ? 'image/webp' : 'image/jpeg';
+        out = out.replace(/<link rel="preload" as="image"[^>]*>/, function () { return '<link rel="preload" as="image" href="' + src + '" type="' + type + '">'; });
+      }
     }
-    sliders();
-    var id = 'alt' + Math.random().toString(36).slice(2, 8);
-    var alt = el('input', { type: 'text', id: id, maxLength: 125, placeholder: 'Gold mandap with red roses' });
-    alt.oninput = function () { p.alt = alt.value; };
-    var li = el('li', { className: 'photo' }, [frame, tools, crop, note, autoBtn,
-      el('label', { className: 'field', htmlFor: id, textContent: 'What is in the photo? (optional)' }), alt]);
-    $('photos').append(li);
-    paint();
+    return file === 'gallery.html' ? out.replace(START + END, function () { return START + cardsPart + END; }) : out;
   }
 
-  function refresh() {
-    $('work').classList.toggle('hidden', !photos.length);
-    $('go').textContent = 'Put ' + count(photos.length) + ' on the website';
-    $('last').classList.toggle('hidden', !!photos.length || !read(LAST));
+  // Our gallery put on top of the newest one, so photos somebody else added meanwhile are kept.
+  function writeCards(text) {
+    var theirs = parseCards(text), before = parseCards(base['gallery.html']), byId = {}, known = {};
+    if (work.cards.length === before.length && work.cards.every(function (c, i) { return c.id === before[i].id && !c.changed; })) return text;
+    theirs.forEach(function (c) { byId[c.id] = c; });
+    before.forEach(function (c) { known[c.id] = true; });
+    var out = theirs.filter(function (c) { return !known[c.id]; });
+    work.cards.forEach(function (c) {
+      if (!known[c.id]) out.push(c);
+      else if (byId[c.id]) out.push(c.changed ? c : byId[c.id]);
+    });
+    var s = split(text);
+    return s.before + START + '\n' + out.map(cardText).join('\n') + '\n' + END + s.after;
   }
-
-  Object.keys(CATS).forEach(function (k) {
-    $('cats').append(el('label', {}, [el('input', { type: 'checkbox', value: k }), CATS[k]]));
-  });
 
   /* ---------- GitHub ---------- */
   function Problem(text) { this.message = text; }
@@ -373,99 +696,808 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
       f.readAsDataURL(blob);
     });
   }
-  // Plain ASCII, because the admin page can only read that.
-  function safe(t) {
-    return Array.from(t).map(function (ch) {
-      var n = ch.codePointAt(0);
-      return n < 32 ? ' ' : n > 126 || '&<>"'.indexOf(ch) !== -1 ? '&#' + n + ';' : ch;
-    }).join('');
+  function fromB64(t) { return new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), function (c) { return c.charCodeAt(0); })); }
+  async function getPages(head) {
+    var names = Object.keys(PAGES), out = {};
+    var texts = await Promise.all(names.map(async function (f) {
+      if (!PRACTICE) return fromB64((await api('/contents/' + f + '?ref=' + head)).content);
+      var r = await fetch(f, { cache: 'no-store' });
+      if (!r.ok) throw new Problem('The website pages could not be read.');
+      return r.text();
+    }));
+    names.forEach(function (f, i) { out[f] = texts[i]; });
+    return out;
+  }
+  function start(texts) {
+    base = texts;
+    Object.keys(PAGES).forEach(function (f) { spotsOf[f] = parseSpots(f, texts[f]); });
+    work = { cards: parseCards(texts['gallery.html']), spots: {}, erase: [], cats: parseCats(texts['gallery.html']) };
+    steps = [];
+  }
+  async function load() {
+    show('loading');
+    try {
+      start(await getPages(PRACTICE ? '' : (await api('/git/ref/heads/main')).object.sha));
+      show('add');
+    } catch (e) { show('failed'); say(e instanceof Problem ? e.message : 'Something went wrong. Please try again.'); }
   }
 
-  // Everything goes in as one change, so the website never ends up half updated.
-  async function change(edit, files, message) {
-    for (var attempt = 0; ; attempt++) {
-      try {
-        var head = (await api('/git/ref/heads/main')).object.sha;
-        var base = (await api('/git/commits/' + head)).tree.sha;
-        var page = atob((await api('/contents/gallery.html?ref=' + head)).content.replace(/\s/g, ''));
-        if (page.split(START).length !== 2 || page.split(END).length !== 2) throw new Problem('The gallery page looks damaged, so nothing was changed. Please ask for help.');
-        var tree = [{ path: 'gallery.html', mode: '100644', type: 'blob', content: edit(page) }].concat(files);
-        var t = await api('/git/trees', 'POST', { base_tree: base, tree: tree });
-        var c = await api('/git/commits', 'POST', { message: message, tree: t.sha, parents: [head] });
-        await api('/git/refs/heads/main', 'PATCH', { sha: c.sha, force: false });
-        return;
-      } catch (e) { if (!e.conflict || attempt >= 2) throw e; }
-    }
+  /* ---------- Changes waiting to be published ---------- */
+  function step(edit) {
+    steps.push(work);
+    work = { cards: work.cards.slice(), spots: Object.assign({}, work.spots), erase: work.erase.slice(), cats: work.cats };
+    edit(work);
+    refresh();
   }
+  function changeCard(w, id, props) {
+    w.cards = w.cards.map(function (c) { return c.id === id ? Object.assign({}, c, props, { changed: true }) : c; });
+  }
+  function refresh() {
+    var n = steps.length;
+    syncCats();
+    $('bar').classList.toggle('hidden', !n || !!movingIds || !!placing);
+    $('bar-text').textContent = n ? (n === 1 ? '1 change' : n + ' changes') + ' not on the website yet' : '';
+    if (tab === 'gallery') drawGallery();
+    if (tab === 'site') drawSite();
+    if (tab === 'add') drawNews();
+  }
+  $('back').onclick = function () { if (steps.length) { work = steps.pop(); refresh(); if (!steps.length) document.querySelector('[data-tab=' + tab + ']').focus(); } };
+  $('publish').onclick = function () { publish([]); };
 
-  function progress(text, v) { $('busy-text').textContent = text; $('bar').value = v; }
-
-  async function run(job) {
+  function progress(text, v) { $('busy-text').textContent = text; $('busy-bar').value = v; }
+  async function busy(title, job) {
     if (working) return;
     working = true;
-    show('busy');
-    try { await job(); } catch (e) {
-      show('choose'); refresh();
-      say((e instanceof Problem ? e.message : 'Something went wrong. Please try again.') + ' Nothing was changed on the website.');
-    }
+    say('');
+    $('busy-title').textContent = title;
+    progress('', 0);
+    open($('busy'));
+    var fail = null;
+    try { await job(); } catch (e) { fail = (e instanceof Problem ? e.message : 'Something went wrong. Please try again.') + ' Nothing was changed on the website.'; }
     working = false;
+    $('busy').close();
+    refresh();
+    if (fail) say(fail);
   }
 
-  $('go').addEventListener('click', function () {
-    var picked = Array.prototype.map.call($('cats').querySelectorAll(':checked'), function (c) { return c.value; });
-    if (!picked.length) { say('Please pick what kind of event it was.'); $('cats').querySelector('input').focus(); return; }
-    run(async function () {
-      var n = photos.length, stamp = new Date().toISOString().slice(0, 19).replace(/\D/g, ''), files = [], cards = [], names = [];
-      for (var i = 0; i < n; i++) {
-        progress('Photo ' + (i + 1) + ' of ' + n, i / (n + 1));
-        var out = await finish(photos[i]);
-        var name = 'upload-' + stamp + '-' + (i + 1) + '.jpg';
-        var blob = await api('/git/blobs', 'POST', { content: await b64(out.blob), encoding: 'base64' });
-        files.push({ path: 'assets/gallery/' + name, mode: '100644', type: 'blob', sha: blob.sha });
-        names.push(name);
-        cards.push('<div class="break-inside-avoid" data-category="all ' + picked.join(' ') + '"><img src="assets/gallery/' + name +
-          '" alt="' + safe(photos[i].alt.trim() || CATS[picked[0]] + ' decor by Ladoo and Lights') + '" width="' + out.w + '" height="' + out.h + '" decoding="async"></div>');
+  // Everything goes in as one change, so the website is never half updated.
+  async function publish(added, before) {
+    await busy('Publishing', async function () {
+      if (before) await before();
+      var sent = {}, all = null, done = 0;
+      for (var attempt = 0; ; attempt++) {
+        try {
+          var head = PRACTICE ? '' : (await api('/git/ref/heads/main')).object.sha, current = await getPagesOrBase(head), tree = [], next = {};
+          Object.keys(PAGES).forEach(function (f) {
+            var text = f === 'gallery.html' ? writeCats(writeCards(current[f])) : current[f];
+            next[f] = writeSpots(f, text);
+            if (next[f] !== current[f]) tree.push({ path: f, mode: '100644', type: 'blob', content: next[f] });
+          });
+          all = Object.values(next).join('\n');
+          var used = Object.keys(files).filter(function (p) { return /\/(upload|edit|spot)-/.test(p) && files[p].fresh && all.indexOf('"' + p + '"') !== -1; });
+          for (var i = 0; i < used.length; i++) {
+            progress('Sending photo ' + (i + 1) + ' of ' + used.length, (done = i) / (used.length + 1));
+            if (!sent[used[i]]) sent[used[i]] = PRACTICE ? 'practice' : (await api('/git/blobs', 'POST', { content: await b64(files[used[i]].blob), encoding: 'base64' })).sha;
+            tree.push({ path: used[i], mode: '100644', type: 'blob', sha: sent[used[i]] });
+          }
+          progress('Updating the website', used.length / (used.length + 1));
+          if (!PRACTICE) {
+            var baseTree = (await api('/git/commits/' + head)).tree.sha;
+            if (work.erase.length) {
+              var there = {};
+              (await api('/git/trees/' + baseTree + '?recursive=1')).tree.forEach(function (t) { there[t.path] = true; });
+              work.erase.forEach(function (p) {
+                if (there[p] && all.indexOf('"' + p + '"') === -1 && /^(assets\/gallery|images_watermarked)\/[^/]+$/.test(p)) tree.push({ path: p, mode: '100644', type: 'blob', sha: null });
+              });
+            }
+            if (tree.length) {
+              var t = await api('/git/trees', 'POST', { base_tree: baseTree, tree: tree });
+              var c = await api('/git/commits', 'POST', { message: MARK + describe(added), tree: t.sha, parents: [head] });
+              await api('/git/refs/heads/main', 'PATCH', { sha: c.sha, force: false });
+            }
+          } else await new Promise(function (r) { setTimeout(r, 600); });
+          used.forEach(function (p) { files[p].fresh = false; });
+          start(next);
+          break;
+        } catch (e) { if (!e.conflict || attempt >= 2) throw e; }
       }
-      progress('Updating the gallery', n / (n + 1));
-      await change(function (page) { return page.replace(START, function () { return START + '\n' + cards.join('\n'); }); }, files, 'Add ' + count(n) + ' from the upload page');
-      write(LAST, JSON.stringify({ names: names, at: Date.now() }));
-      photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
-      photos = [];
-      $('photos').textContent = '';
-      $('cats').querySelectorAll('input').forEach(function (c) { c.checked = false; });
-      refresh();
-      finished('All done', count(n) + ' will appear at the top of the gallery in a few minutes. If you do not see ' + (n === 1 ? 'it' : 'them') + ', wait 10 minutes and refresh.');
+      stopModes();
+      say(PRACTICE ? 'Practice publish worked. The real website was not changed.' : 'Published. The website updates in a few minutes. If you do not see it, wait 10 minutes and refresh.', true);
     });
-  });
-
-  function finished(title, text) { $('done-title').textContent = title; $('done-text').textContent = text; show('done'); }
-
-  function showLast() {
-    var last = read(LAST);
-    $('last').classList.toggle('hidden', !last || !!photos.length);
-    if (last) {
-      last = JSON.parse(last);
-      $('last-text').textContent = 'You last added ' + count(last.names.length) + ' on ' + new Date(last.at).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '.';
-    }
   }
-  $('undo').addEventListener('click', function () {
-    var last = JSON.parse(read(LAST));
-    if (!window.confirm('Take ' + count(last.names.length) + ' off the website?')) return;
-    run(async function () {
-      progress('Taking ' + count(last.names.length) + ' off', .5);
-      // The picture files stay in storage, so this can be reversed later.
-      await change(function (page) {
-        return page.split('\n').filter(function (line) {
-          return !last.names.some(function (n) { return line.indexOf('src="assets/gallery/' + n + '"') !== -1; });
-        }).join('\n');
-      }, [], 'Remove ' + count(last.names.length) + ' added from the upload page');
-      write(LAST, null);
-      finished('Taken off', count(last.names.length) + ' will disappear from the gallery in a few minutes.');
-    });
-  });
+  async function getPagesOrBase(head) { return PRACTICE ? base : getPages(head); }
+  function describe(added) {
+    var bits = [], before = parseCards(base['gallery.html']), ids = {}, mine = {};
+    before.forEach(function (c) { ids[c.id] = true; });
+    work.cards.forEach(function (c) { mine[c.id] = true; });
+    var plus = work.cards.filter(function (c) { return !ids[c.id]; }).length, minus = before.filter(function (c) { return !mine[c.id]; }).length;
+    var edits = work.cards.filter(function (c) { return ids[c.id] && c.changed; }).length, spots = Object.keys(work.spots).length;
+    if (plus) bits.push('add ' + plus);
+    if (minus) bits.push('remove ' + minus);
+    if (edits) bits.push('edit ' + edits);
+    if (JSON.stringify(work.cats) !== JSON.stringify(parseCats(base['gallery.html']))) bits.push('change categories');
+    if (spots) bits.push('update ' + spots + ' page ' + (spots === 1 ? 'spot' : 'spots'));
+    return bits.join(', ') || 'change gallery order';
+  }
 
-  /* ---------- Setup ---------- */
-  $('setup-form').addEventListener('submit', async function (e) {
+  /* ---------- Moving between sections ---------- */
+  function stopModes() { selecting = false; picked.clear(); movingIds = null; placing = null; }
+  function show(id, keepModes) {
+    ['setup', 'loading', 'failed', 'add', 'gallery', 'site'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+    var ready = !!base && ['add', 'gallery', 'site'].indexOf(id) !== -1;
+    $('tabs').classList.toggle('hidden', !ready);
+    document.querySelectorAll('[data-tab]').forEach(function (b) { if (b.dataset.tab === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (!keepModes) stopModes();
+    say('');
+    if (ready) { tab = id; refresh(); } else $('bar').classList.add('hidden');
+    window.scrollTo(0, 0);
+    $(id).querySelector('h1').focus({ preventScroll: true });
+  }
+  $('tabs').onclick = function (e) { var b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); };
+
+  /* ---------- Add ---------- */
+  function categories(box, chosen, partly, change) {
+    box.replaceChildren.apply(box, Object.keys(CATS).map(function (k) {
+      var c = el('input', { type: 'checkbox', value: k, checked: chosen.indexOf(k) !== -1 });
+      if (partly && partly.indexOf(k) !== -1) c.indeterminate = true;
+      if (change) c.onchange = function () { change(k, c.checked); };
+      return el('label', {}, [c, CATS[k]]);
+    }));
+  }
+  // Keep the lists in step with the categories, without losing what is checked.
+  var listed = '';
+  function syncCats() {
+    if (!work || JSON.stringify(work.cats) === listed) return;
+    CATS = work.cats;
+    listed = JSON.stringify(CATS);
+    categories($('new-cats'), Array.from($('new-cats').querySelectorAll(':checked')).map(function (c) { return c.value; }));
+    if ($('filter').value && !CATS[$('filter').value] && ['all', 'none', 'small'].indexOf($('filter').value) === -1) $('filter').value = 'all';
+  }
+
+  $('files').onchange = async function () {
+    var list = Array.from(this.files), bad = [], small = 0;
+    this.value = '';
+    say('');
+    if (news.length + list.length > MAX_PHOTOS) {
+      list = list.slice(0, Math.max(0, MAX_PHOTOS - news.length));
+      bad.push('You can add ' + MAX_PHOTOS + ' photos at a time, so some were left out.');
+    }
+    await font();
+    for (var i = 0; i < list.length; i++) {
+      try {
+        var p = await openFile(list[i]);
+        news.push(p); addRow(p);
+        if (Math.max(width(p.img), height(p.img)) < 1000) small++;
+      } catch (e) { bad.push('"' + list[i].name + '" could not be opened. Try saving it as a JPEG first.'); }
+    }
+    drawNews();
+    if (small) bad.push(count(small) + (small === 1 ? ' is' : ' are') + ' small and may look blurry. Use the original from the phone or camera if you have it.');
+    if (bad.length) say(bad.join(' '));
+  };
+  async function font() { if (document.fonts) try { await document.fonts.load('600 24px Manrope'); } catch (e) { /* system font */ } }
+
+  function addRow(p) {
+    var img = el('img', { alt: '' }), id = 'alt' + (++serial);
+    function paint() { var c = draw(p, 480, p.small, p.crop, p.mark); img.src = c.toDataURL('image/jpeg', .8); c.width = c.height = 0; }
+    async function edit() { if (await crop(p)) paint(); }
+    var turn = btn('Rotate', function () { turnRight(p); paint(); }), cut = btn('Crop', edit);
+    var gone = btn('Remove', function () { URL.revokeObjectURL(p.url); news.splice(news.indexOf(p), 1); li.remove(); drawNews(); $('files').focus(); });
+    var alt = el('input', { type: 'text', id: id, maxLength: 125, placeholder: 'Gold mandap with red roses' });
+    alt.oninput = function () { p.alt = alt.value; };
+    var thumb = el('button', { type: 'button', className: 'thumb', 'aria-label': 'Crop and rotate this photo', onclick: edit }, [img]);
+    var li = el('li', { className: 'new' }, [thumb, el('div', {}, [el('div', { className: 'row' }, [turn, cut, gone]),
+      el('label', { className: 'label', htmlFor: id, textContent: 'What is in the photo? (optional)' }), alt])]);
+    $('news').append(li);
+    paint();
+  }
+  function drawNews() {
+    $('new-work').classList.toggle('hidden', !news.length);
+    $('go').textContent = 'Publish ' + count(news.length) + (steps.length ? ' and ' + (steps.length === 1 ? '1 other change' : steps.length + ' other changes') : '');
+    if (news.length) $('bar').classList.add('hidden');
+  }
+  $('go').onclick = async function () {
+    var tags = Array.from($('new-cats').querySelectorAll(':checked')).map(function (c) { return c.value; });
+    if (!tags.length) { say('Please pick at least one category.'); $('new-cats').querySelector('input').focus(); return; }
+    var n = news.length, was = work, wasSteps = steps;
+    await publish(news, async function () {
+      var made = [];
+      for (var i = 0; i < n; i++) {
+        progress('Getting photo ' + (i + 1) + ' of ' + n + ' ready', 0);
+        var out = await finish(news[i], MAX_SIDE, MAX_BYTES), path = keep('assets/gallery/upload-' + stamp() + '.jpg', out.blob);
+        files[path].fresh = true;
+        made.push({ id: path, src: path, alt: news[i].alt.trim() || CATS[tags[0]] + ' decor by Ladoo and Lights', w: out.w, h: out.h, tags: tags });
+      }
+      var where = $('where').value, at = where === 'top' ? 0 : where === 'mid' ? 12 : work.cards.length;
+      steps = steps.concat([work]);
+      work = { cards: work.cards.slice(), spots: work.spots, erase: work.erase, cats: work.cats };
+      work.cards.splice.apply(work.cards, [at, 0].concat(made));
+    });
+    if (steps.length) { work = was; steps = wasSteps; refresh(); return; } // did not go through: keep the chosen photos
+    news.forEach(function (p) { URL.revokeObjectURL(p.url); });
+    news = [];
+    $('news').textContent = '';
+    $('where').value = 'top';
+    categories($('new-cats'), []);
+    refresh();
+  };
+
+  /* ---------- Gallery ---------- */
+  function visible() {
+    var f = $('filter').value || 'all';
+    return work.cards.filter(function (c) { return f === 'all' || (f === 'none' ? !c.tags.length : f === 'small' ? Math.max(c.w, c.h) < 400 : c.tags.indexOf(f) !== -1); });
+  }
+  function drawFilter() {
+    var f = $('filter'), old = f.value || 'all', n = {};
+    work.cards.forEach(function (c) { c.tags.forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
+    var none = work.cards.filter(function (c) { return !c.tags.length; }).length, small = work.cards.filter(function (c) { return Math.max(c.w, c.h) < 400; }).length;
+    f.replaceChildren(el('option', { value: 'all', textContent: 'All photos (' + work.cards.length + ')' }));
+    Object.keys(CATS).forEach(function (k) { f.append(el('option', { value: k, textContent: CATS[k] + ' (' + (n[k] || 0) + ')' })); });
+    if (none || old === 'none') f.append(el('option', { value: 'none', textContent: 'No category (' + none + ')' }));
+    f.append(el('option', { value: 'small', textContent: 'Small, may look blurry (' + small + ')' }));
+    f.value = old;
+  }
+  var tiles = {}; // reused between redraws, so photos do not flicker
+  function drawGallery() {
+    drawFilter();
+    var list = visible(), page = list.slice(0, shown), next = {}, place = {};
+    work.cards.forEach(function (c, i) { place[c.id] = i + 1; });
+    var focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.id : null;
+    $('grid').replaceChildren.apply($('grid'), page.map(function (c) {
+      var t = tiles[c.id];
+      if (!t || t.src !== c.src) {
+        t = { src: c.src, b: el('button', { type: 'button', className: 'thumb', draggable: true }, [photo(c.src), el('span', { className: 'badge' })]) };
+        t.b.dataset.id = c.id;
+        t.li = el('li', {}, [t.b]);
+      }
+      next[c.id] = t;
+      t.b.lastChild.textContent = place[c.id];
+      var on = movingIds ? movingIds.indexOf(c.id) !== -1 : picked.has(c.id);
+      t.b.setAttribute('aria-label', (movingIds ? 'Put in front of photo ' : 'Photo ') + place[c.id] + ': ' + c.alt);
+      if (selecting || movingIds) t.b.setAttribute('aria-pressed', String(on)); else t.b.removeAttribute('aria-pressed');
+      return t.li;
+    }));
+    tiles = Object.assign(tiles, next);
+    if (focus && tiles[focus] && tiles[focus].b.isConnected) tiles[focus].b.focus({ preventScroll: true });
+    $('more').classList.toggle('hidden', page.length >= list.length);
+    $('select').textContent = selecting ? 'Cancel' : 'Select';
+    $('select').classList.toggle('hidden', !!movingIds);
+    $('picked').classList.toggle('hidden', !selecting || !!movingIds);
+    $('picked').querySelectorAll('button').forEach(function (b) { b.disabled = !picked.size; });
+    $('moving').classList.toggle('hidden', !movingIds);
+    $('gallery-help').textContent = movingIds ? 'Now tap the photo that ' + (movingIds.length === 1 ? 'it' : 'they') + ' should go in front of.' : selecting ? (picked.size ? count(picked.size) + ' selected.' : 'Tap the photos you want to change.')
+      : 'Tap a photo to edit it. Number 1 shows first.' + (matchMedia('(pointer: fine)').matches ? ' You can also drag photos to reorder them.' : '');
+  }
+  $('gallery-help').setAttribute('role', 'status');
+  $('filter').onchange = function () { shown = PAGE; drawGallery(); };
+  $('more').onclick = function () { var n = shown; shown += PAGE; drawGallery(); var b = $('grid').children[n]; if (b) b.firstChild.focus({ preventScroll: true }); };
+  $('select').onclick = function () { selecting = !selecting; picked.clear(); drawGallery(); };
+  $('grid').onclick = function (e) {
+    var b = e.target.closest('.thumb');
+    if (!b) return;
+    var id = b.dataset.id;
+    if (movingIds) { if (movingIds.indexOf(id) === -1) moveTo(movingIds, id); return; }
+    if (selecting) { if (picked.has(id)) picked.delete(id); else picked.add(id); drawGallery(); return; }
+    openCard(id);
+  };
+  // target: a photo to go in front of, 'top' or 'end'
+  function moveTo(ids, target) {
+    var list = work.cards.filter(function (c) { return ids.indexOf(c.id) !== -1; });
+    stopModes();
+    step(function (w) {
+      var rest = w.cards.filter(function (c) { return ids.indexOf(c.id) === -1; });
+      var at = target === 'top' ? 0 : target === 'end' ? rest.length : rest.findIndex(function (c) { return c.id === target; });
+      rest.splice.apply(rest, [at, 0].concat(list));
+      w.cards = rest;
+    });
+  }
+  $('moving').onclick = function (e) {
+    var m = e.target.dataset.move;
+    if (!m) return;
+    if (m === 'cancel') { movingIds = null; refresh(); } else { var ids = movingIds; moveTo(ids, m); if (m === 'top') window.scrollTo(0, 0); }
+  };
+  $('picked').onclick = async function (e) {
+    var ids = Array.from(picked), m = e.target.dataset.many;
+    if (m === 'move') { movingIds = ids; refresh(); }
+    if (m === 'tag') tagMany(ids);
+    if (m === 'remove') await removeCards(ids);
+  };
+  async function removeCards(ids) {
+    var yes = await ask('Remove ' + count(ids.length) + ' from the gallery?', 'This happens when you press Publish. You can undo it.', 'Remove', 'Also delete the picture ' + (ids.length === 1 ? 'file' : 'files') + ', because someone asked for it');
+    if (!yes) return false;
+    stopModes();
+    step(function (w) {
+      w.cards.forEach(function (c) { if (yes.checked && ids.indexOf(c.id) !== -1) { w.erase.push(c.src, c.id.split('#')[0]); if (c.spare) w.erase.push(c.spare); } });
+      w.erase = Array.from(new Set(w.erase));
+      w.cards = w.cards.filter(function (c) { return ids.indexOf(c.id) === -1; });
+    });
+    return true;
+  }
+  // Drag to reorder with a mouse. On a phone, Select and Move does the same.
+  var dragged = null;
+  $('grid').addEventListener('dragstart', function (e) { var b = e.target.closest('.thumb'); if (!b || movingIds) { e.preventDefault(); return; } dragged = picked.has(b.dataset.id) ? Array.from(picked) : [b.dataset.id]; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); });
+  function clearDrop() { document.querySelectorAll('.drop').forEach(function (x) { x.classList.remove('drop'); }); }
+  $('grid').addEventListener('dragover', function (e) { if (!dragged) return; e.preventDefault(); var b = e.target.closest('.thumb'); clearDrop(); if (b) b.classList.add('drop'); });
+  $('grid').addEventListener('drop', function (e) { if (!dragged) return; e.preventDefault(); var b = e.target.closest('.thumb'), ids = dragged; dragged = null; clearDrop(); if (b && ids.indexOf(b.dataset.id) === -1) moveTo(ids, b.dataset.id); });
+  $('grid').addEventListener('dragend', function () { dragged = null; clearDrop(); });
+
+  function sheet(d, title, body, foot, close) {
+    var x = btn('Close', close || function () { d.close(); }, 'link');
+    d.replaceChildren(el('div', { className: 'sheet__head' }, [el('h2', { id: d.id + '-title', textContent: title, tabIndex: -1 }), x]), el('div', { className: 'sheet__body' }, body), foot ? el('div', { className: 'sheet__foot' }, foot) : '');
+    if (!d.open) open(d);
+    d.querySelector('h2').focus({ preventScroll: true });
+  }
+
+  function openCard(id) {
+    var c = work.cards.find(function (x) { return x.id === id; }), d = $('sheet'), list = visible(), at = list.findIndex(function (x) { return x.id === id; });
+    var draft = { src: c.src, w: c.w, h: c.h, alt: c.alt, tags: c.tags.slice(), spare: c.spare };
+    function dirty() { return draft.src !== c.src || draft.alt.trim() !== c.alt || draft.tags.slice().sort().join() !== c.tags.slice().sort().join(); }
+    function save() {
+      if (!dirty()) return true;
+      if (!draft.tags.length) { warn.textContent = 'Pick at least one category.'; warn.classList.remove('hidden'); warn.scrollIntoView({ block: 'center' }); return false; }
+      draft.alt = draft.alt.trim() || c.alt;
+      step(function (w) { changeCard(w, id, draft); });
+      return true;
+    }
+    function go(k) { var to = list[at + k]; if (to && save()) openCard(to.id); }
+    var holder = el('div'), warn = el('p', { className: 'warn hidden', role: 'alert' }), cats = el('div', { className: 'cats' });
+    function paint() { holder.replaceChildren(photo(draft.src, { className: 'sheet__photo', alt: draft.alt, loading: 'eager' })); }
+    paint();
+    categories(cats, draft.tags, null, function (k, on) { draft.tags = draft.tags.filter(function (t) { return t !== k; }); if (on) draft.tags.push(k); warn.classList.add('hidden'); });
+    var alt = el('input', { type: 'text', id: 'card-alt', maxLength: 125, value: /^Event decor photo \d+$/.test(draft.alt) ? '' : draft.alt, placeholder: 'Gold mandap with red roses' });
+    alt.oninput = function () { draft.alt = alt.value; };
+    async function edit() {
+      try {
+        await font();
+        var img = await loadPath(draft.src), p = recipe(img, null);
+        p.trim = false; p.mark = false; p.hasMark = true;
+        if (!await crop(p)) return;
+        var out = await finish(p, MAX_SIDE, MAX_BYTES);
+        draft.src = keep('assets/gallery/edit-' + stamp() + '.jpg', out.blob);
+        files[draft.src].fresh = true;
+        draft.w = out.w; draft.h = out.h; draft.spare = null;
+        paint();
+      } catch (e) { warn.textContent = 'This photo could not be opened for editing. Please try again in a few minutes.'; warn.classList.remove('hidden'); }
+    }
+    var prev = btn('Previous', function () { go(-1); }), next = btn('Next', function () { go(1); });
+    prev.disabled = at < 1; next.disabled = at < 0 || at >= list.length - 1;
+    var small = Math.max(c.w, c.h) < 400;
+    sheet(d, 'Photo ' + (work.cards.indexOf(c) + 1), [holder,
+      small ? el('p', { className: 'muted', textContent: 'This is a small photo, so it may look blurry when opened. If you have the original, add that and remove this one.' }) : '',
+      el('div', { className: 'row' }, [btn('Crop and rotate', edit, 'grow'),
+        btn('Move', function () { if (!save()) return; d.close(); movingIds = [id]; refresh(); }, 'grow'),
+        btn('Use on a page', function () { if (!save()) return; d.close(); var f = work.cards.find(function (x) { return x.id === id; }); show('site', true); placing = f; movingIds = null; refresh(); window.scrollTo(0, 0); }, 'grow'),
+        btn('Remove', async function () { if (await removeCards([id])) d.close(); }, 'grow warn')]),
+      el('label', { className: 'label', htmlFor: 'card-alt', textContent: 'What is in the photo?' }), alt,
+      el('fieldset', {}, [el('legend', { textContent: 'Categories' }), warn, cats])
+    ], [prev, next, btn('Done', function () { if (save()) d.close(); }, 'main')], async function () { if (!dirty() || await ask('Leave without keeping your edits?', 'The edits to this photo will be lost.', 'Leave')) d.close(); });
+    d.oncancel = function (e) { if (dirty()) { e.preventDefault(); d.querySelector('.sheet__head button').click(); } };
+  }
+
+  function tagMany(ids) {
+    var list = work.cards.filter(function (c) { return ids.indexOf(c.id) !== -1; }), want = {}, d = $('sheet'), cats = el('div', { className: 'cats' }), warn = el('p', { className: 'warn', role: 'alert' });
+    function has(k) { return list.filter(function (c) { return c.tags.indexOf(k) !== -1; }).length; }
+    var keys = Object.keys(CATS);
+    categories(cats, keys.filter(function (k) { return has(k) === list.length; }), keys.filter(function (k) { return has(k) && has(k) < list.length; }), function (k, on) { want[k] = on; });
+    d.oncancel = null;
+    sheet(d, 'Change categories for ' + count(ids.length), [el('p', { textContent: 'Check a category to add it to all of them. Uncheck it to take it off all of them. A dash means only some have it now.' }), warn, cats],
+      [btn('Done', function () {
+        var after = list.map(function (c) { var t = c.tags.filter(function (k) { return want[k] !== false; }); keys.forEach(function (k) { if (want[k] && t.indexOf(k) === -1) t.push(k); }); return t; });
+        if (after.some(function (t) { return !t.length; })) { warn.textContent = 'Every photo needs at least one category.'; return; }
+        stopModes();
+        if (Object.keys(want).length) step(function (w) { list.forEach(function (c, i) { changeCard(w, c.id, { tags: after[i] }); }); }); else refresh();
+        d.close();
+      }, 'main')]);
+  }
+
+  /* ---------- Categories ---------- */
+  function inCat(k) { return work.cards.filter(function (c) { return c.tags.indexOf(k) !== -1; }); }
+  function nameProblem(name, self) {
+    if (!name) return 'Type a name first.';
+    return Object.keys(CATS).some(function (k) { return k !== self && CATS[k].toLowerCase() === name.toLowerCase(); }) ? 'There is already a category with that name.' : '';
+  }
+  function addCategory(name) {
+    // The short tag stays the same when a category is renamed later. "all", "none" and "small" mean something else here.
+    var stem = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'category', k = stem, n = 2, taken = { all: 1, none: 1, small: 1 };
+    work.cards.forEach(function (c) { c.tags.forEach(function (t) { taken[t] = 1; }); });
+    while (CATS[k] || taken[k] || /^\d/.test(k)) k = /^\d/.test(k) ? 'c-' + k : stem + '-' + n++;
+    step(function (w) { w.cats = Object.assign({}, w.cats); w.cats[k] = name; });
+    return k;
+  }
+  // Which category should photos go to, when the one being removed is their only one?
+  function askRemoveCategory(k) {
+    return new Promise(function (ok) {
+      var d = $('ask'), answer = null, end = whenClosed(d, function () { ok(answer); }), all = inCat(k), only = all.filter(function (c) { return c.tags.length === 1; });
+      var to = el('select', { id: 'cat-to', style: 'width:100%' }, Object.keys(CATS).filter(function (x) { return x !== k; }).map(function (x) { return el('option', { value: x, textContent: CATS[x] }); }));
+      d.replaceChildren(el('h2', { id: 'ask-title', textContent: 'Remove "' + CATS[k] + '"?' }),
+        el('p', { textContent: all.length ? 'No photos are deleted. ' + count(all.length) + ' will leave this category.' : 'No photos are in this category.' }),
+        only.length ? el('label', { className: 'label', htmlFor: 'cat-to', textContent: count(only.length) + (only.length === 1 ? ' is' : ' are') + ' in no other category. Move ' + (only.length === 1 ? 'it' : 'them') + ' to:' }) : '', only.length ? to : '',
+        el('div', { className: 'row' }, [btn('Cancel', end), btn('Remove', function () { answer = { to: to.value }; end(); }, 'main')]));
+      open(d);
+    });
+  }
+  function openCategories(focus) {
+    var d = $('sheet'), keys = Object.keys(CATS), warn = el('p', { className: 'warn', role: 'alert' });
+    var rows = keys.map(function (k, i) {
+      var name = el('input', { type: 'text', value: CATS[k], maxLength: 40, 'aria-label': 'Name of ' + CATS[k] });
+      name.onchange = function () {
+        var v = name.value.trim().replace(/\s+/g, ' '), bad = nameProblem(v, k);
+        warn.textContent = bad;
+        if (bad || v === CATS[k]) { name.value = CATS[k]; return; }
+        step(function (w) { w.cats = Object.assign({}, w.cats); w.cats[k] = v; });
+        name.value = v;
+      };
+      function shift(dir) {
+        step(function (w) { var order = keys.slice(), t = order[i + dir], next = {}; order[i + dir] = k; order[i] = t; order.forEach(function (x) { next[x] = w.cats[x]; }); w.cats = next; });
+        openCategories(k + (dir < 0 ? ':up' : ':down'));
+      }
+      function arrow(text, label, dir, off) { var b = el('button', { type: 'button', textContent: text, 'aria-label': label + CATS[k], disabled: off, onclick: function () { shift(dir); } }); b.dataset.focus = k + (dir < 0 ? ':up' : ':down'); return b; }
+      var gone = el('button', { type: 'button', className: 'warn', textContent: 'Remove', 'aria-label': 'Remove ' + CATS[k], disabled: keys.length < 2, onclick: async function () {
+        var yes = await askRemoveCategory(k);
+        if (!yes) return;
+        var list = inCat(k);
+        step(function (w) {
+          w.cats = Object.assign({}, w.cats); delete w.cats[k];
+          list.forEach(function (c) { var t = c.tags.filter(function (x) { return x !== k; }); changeCard(w, c.id, { tags: t.length ? t : [yes.to] }); });
+        });
+        openCategories();
+      } });
+      return el('li', { className: 'cat' }, [name, el('div', { className: 'row' }, [el('span', { className: 'muted grow', textContent: count(inCat(k).length) }), arrow('\u2191', 'Move up: ', -1, i === 0), arrow('\u2193', 'Move down: ', 1, i === keys.length - 1), gone])]);
+    });
+    var fresh = el('input', { type: 'text', id: 'cat-new', maxLength: 40, placeholder: 'Baby Showers' });
+    var form = el('form', { className: 'row', onsubmit: function (e) {
+      e.preventDefault();
+      var v = fresh.value.trim().replace(/\s+/g, ' '), bad = nameProblem(v);
+      if (bad) { warn.textContent = bad; fresh.focus(); return; }
+      addCategory(v); openCategories('new');
+    } }, [el('div', { className: 'grow' }, [fresh]), el('button', { type: 'submit', className: 'main', textContent: 'Add' })]);
+    d.oncancel = null;
+    sheet(d, 'Categories', [el('p', { textContent: 'Visitors use these to browse the gallery, in this order. A category shows on the website once it has a photo in it.' }),
+      el('label', { className: 'label', htmlFor: 'cat-new', textContent: 'Add a category' }), form, warn, el('ul', { className: 'catlist', 'aria-label': 'Categories' }, rows)],
+      [btn('Done', function () { d.close(); }, 'main')]);
+    if (focus === 'new') { warn.className = 'muted'; warn.textContent = 'Added at the bottom of the list.'; fresh.focus(); d.querySelector('.catlist').lastChild.scrollIntoView({ block: 'nearest' }); }
+    else if (focus) { var b = d.querySelector('[data-focus="' + focus + '"]'); if (b.disabled) b = b.previousElementSibling && b.previousElementSibling.tagName === 'BUTTON' ? b.previousElementSibling : b.nextElementSibling; b.focus(); }
+  }
+  $('cats-edit').onclick = $('cats-edit-2').onclick = function () { openCategories(); };
+
+  /* ---------- Website pages ---------- */
+  Object.keys(PAGES).forEach(function (f) { $('page').append(el('option', { value: f, textContent: PAGES[f][0] })); });
+  $('page').onchange = function () { drawSite(); };
+  $('unplace').onclick = function () { placing = null; refresh(); };
+  function partSpots(file, i) { return spotsOf[file].filter(function (s) { return s.part === i; }); }
+  function bigEnough(kind, w, h) { return w >= KINDS[kind].w && h >= KINDS[kind].h; }
+  function showPos(img, pos) { img.style.objectPosition = pos[0] + '% ' + pos[1] + '%'; }
+
+  function drawSite() {
+    var file = $('page').value, focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.spot : null;
+    $('site').classList.toggle('placing', !!placing);
+    $('unplace').classList.toggle('hidden', !placing);
+    $('site-help').textContent = placing ? 'Now tap the spot where the photo should go.' : 'Tap a photo to replace it, move it, or choose which part shows.';
+    $('parts').replaceChildren.apply($('parts'), PAGES[file][1].map(function (part, i) {
+      var spots = partSpots(file, i), changed = spots.some(function (s) { return work.spots[s.id]; });
+      var list = el('ul', { className: 'spots spots--' + part[3] }, spots.map(function (s, k) {
+        var v = now(s), img = photo(v.src), small = !bigEnough(s.kind, v.w, v.h);
+        showPos(img, v.pos || defaultPos(s));
+        var b = el('button', { type: 'button', className: 'thumb', 'aria-label': (placing ? 'Put it in spot ' : 'Spot ') + (k + 1) + (small ? ' Small' : '') + (work.spots[s.id] ? ' New' : '') + ': ' + (v.alt || 'background photo'), onclick: function () { if (placing) placeCard(s); else openSpot(s); } },
+          [img, el('span', { className: 'badge', textContent: (k + 1) + (small ? ' Small' : '') + (work.spots[s.id] ? ' New' : '') })]);
+        b.dataset.spot = s.id;
+        return el('li', { className: { w2h2: 'w2 h2', w2: 'w2', h2: 'h2' }[s.kind] || '' }, [b]);
+      }));
+      return el('div', { className: 'part' }, [el('div', { className: 'part__head' }, [
+        el('div', {}, [el('h2', { textContent: part[0] }), part[1] ? el('p', { className: 'muted', textContent: part[1] }) : '']),
+        placing ? '' : el('div', { className: 'row' }, [
+          changed ? btn('Put back', function () { step(function (w) { spots.forEach(function (s) { delete w.spots[s.id]; }); }); }) : '',
+          part[4] ? btn('Pick new photos for me', function () { freshen(file, i); }) : ''])]), list]);
+    }));
+    if (focus) { var again = $('parts').querySelector('[data-spot="' + focus + '"]'); if (again) again.focus({ preventScroll: true }); }
+  }
+  function altFor(c) { return /^(Event decor photo \d+)?$/.test(c.alt) ? (CATS[c.tags[0]] || 'Event') + ' decor by Ladoo and Lights' : c.alt; }
+  function fromCard(c) { return { src: c.src, alt: altFor(c), w: c.w, h: c.h, pos: null, name: '' }; }
+  function placeCard(s) {
+    var c = placing;
+    placing = null;
+    step(function (w) { w.spots[s.id] = fromCard(c); });
+    openSpot(s);
+  }
+
+  // Picks photos for a whole section: from the top of the gallery, large enough, right shape, none twice.
+  async function freshen(file, i) {
+    var spots = partSpots(file, i), chosen = {}, kept = 0;
+    await busy('Picking photos', async function () {
+      var used = [], all = spotsOf[file], cache = {};
+      for (var a = 0; a < all.length; a++) {
+        progress('Looking at the photos there now', a / all.length / 2);
+        try { used.push(fingerprint(await loadPath(now(all[a]).src))); } catch (e) { /* skip */ }
+      }
+      var order = spots.slice().sort(function (x, y) { return KINDS[y.kind].w - KINDS[x.kind].w; }), taken = {};
+      all.forEach(function (s) { taken[now(s).src] = true; });
+      for (var n = 0; n < order.length; n++) {
+        progress('Picking photo ' + (n + 1) + ' of ' + order.length, .5 + n / order.length / 2);
+        var k = KINDS[order[n].kind];
+        // The gallery is kept best first, so choose among the first ones that suit.
+        var pool = shuffle(work.cards.filter(function (c) {
+          return !taken[c.src] && bigEnough(order[n].kind, c.w, c.h) && (!k.wide || c.w >= c.h * 1.2) && (!k.tall || c.h >= c.w * 1.1);
+        }).slice(0, 40));
+        for (var t = 0; t < Math.min(pool.length, 8); t++) {
+          try {
+            var c = pool[t], print = cache[c.src] || (cache[c.src] = fingerprint(await loadPath(c.src)));
+            if (used.some(function (u) { return alike(u, print); })) continue;
+            used.push(print); taken[c.src] = true; chosen[order[n].id] = fromCard(c);
+            break;
+          } catch (e) { /* try another */ }
+        }
+        if (!chosen[order[n].id]) kept++;
+      }
+    });
+    var got = Object.keys(chosen).length;
+    if (!got && kept && spots[0].kind === 'slide') {
+      // Nothing new is large enough, so show the same photos in a different order.
+      var turn = 1 + Math.floor(Math.random() * (spots.length - 1)), old = spots.map(now);
+      step(function (w) { spots.forEach(function (s, n) { w.spots[s.id] = old[(n + turn) % old.length]; }); });
+      say('The gallery has no other photos large enough for the slideshow, so the order was changed instead. Add original photos from the camera to get more choices.', true);
+      return;
+    }
+    if (got) step(function (w) { Object.assign(w.spots, chosen); });
+    if (kept) say((got ? count(got) + ' changed. ' : '') + (kept === 1 ? '1 spot stayed' : kept + ' spots stayed') + ' the same, because the gallery has no other photos large enough for ' + (kept === 1 ? 'it' : 'them') + '. Add original photos from the camera to get more choices.', !!got);
+    else if (got) say('New photos picked. Press the button again for a different set, or tap any photo to change just that one.', true);
+  }
+
+  function openSpot(s) {
+    var d = $('sheet'), v = Object.assign({}, now(s)), k = KINDS[s.kind], group = partSpots(s.file, s.part), at = group.indexOf(s), first = JSON.stringify(v);
+    function dirty() { return JSON.stringify(v) !== first; }
+    function save() { if (dirty()) step(function (w) { w.spots[s.id] = v; }); }
+    function swap(dir) {
+      var other = group[at + dir], mine = v, theirs = now(other);
+      step(function (w) { w.spots[s.id] = theirs; w.spots[other.id] = mine; });
+      openSpot(other);
+    }
+    var views = el('div', { className: 'views' }), size = el('p', { className: 'muted', role: 'status' });
+    function paint() {
+      var box = [['Computer', k.c], ['Phone', k.p]].map(function (x) {
+        var r = x[1][0] / x[1][1], h = Math.min(145, 160 / r), img = photo(v.src, { loading: 'eager' }), view = el('div', { className: 'view' }, [img, k.panel && x[0] === 'Computer' ? el('i') : '']);
+        view.style.width = Math.round(h * r) + 'px'; view.style.height = Math.round(h) + 'px';
+        return el('figure', {}, [view, el('figcaption', { textContent: x[0] })]);
+      });
+      views.replaceChildren.apply(views, box);
+      place();
+      views.querySelectorAll('.view').forEach(drag);
+      size.textContent = bigEnough(s.kind, v.w, v.h) ? '' : 'This photo is small for this spot and may look blurry.';
+    }
+    function place() { views.querySelectorAll('img').forEach(function (img) { showPos(img, v.pos || defaultPos(s)); }); }
+    function shift(dx, dy) {
+      var p = v.pos || defaultPos(s);
+      v.pos = [Math.round(clamp(p[0] + dx, 0, 100)), Math.round(clamp(p[1] + dy, 0, 100))];
+      if (v.name) v.name = ''; // the named style is for the old position
+      place();
+    }
+    function drag(view) {
+      view.onpointerdown = function (e) {
+        view.setPointerCapture(e.pointerId);
+        var x = e.clientX, y = e.clientY, p = v.pos || defaultPos(s), W = view.clientWidth, H = view.clientHeight, z = Math.max(W / v.w, H / v.h), sx = v.w * z - W, sy = v.h * z - H;
+        view.onpointermove = function (m) {
+          v.pos = [sx > 1 ? Math.round(clamp(p[0] - (m.clientX - x) / sx * 100, 0, 100)) : p[0], sy > 1 ? Math.round(clamp(p[1] - (m.clientY - y) / sy * 100, 0, 100)) : p[1]];
+          if (Math.hypot(m.clientX - x, m.clientY - y) > 3) v.name = '';
+          place();
+        };
+        view.onpointerup = view.onpointercancel = function () { view.onpointermove = null; };
+      };
+    }
+    function use(next) { v = Object.assign(next, { name: '' }); if (alt) alt.value = v.alt; paint(); }
+    var warn = el('p', { className: 'warn', role: 'alert' });
+    async function edit(p) {
+      if (!await crop(p, k.c)) return;
+      var big = s.kind === 'slide' || s.kind === 'banner', out = await finish(p, big ? BIG_SIDE : MAX_SIDE, big ? BIG_BYTES : MAX_BYTES);
+      var path = keep((big ? 'assets/hero/' : 'assets/site/') + 'spot-' + stamp() + '.jpg', out.blob);
+      files[path].fresh = true;
+      use({ src: path, alt: p.alt, w: out.w, h: out.h, pos: null });
+    }
+    var file = el('input', { type: 'file', accept: 'image/*' });
+    file.onchange = async function () {
+      var f = file.files[0];
+      file.value = ''; warn.textContent = '';
+      if (!f) return;
+      try { await font(); var p = await openFile(f); await edit(p); URL.revokeObjectURL(p.url); } catch (e) { warn.textContent = 'That photo could not be opened. Try saving it as a JPEG first.'; }
+    };
+    var alt = s.silent ? null : el('input', { type: 'text', id: 'spot-alt', maxLength: 125, value: v.alt });
+    if (alt) alt.oninput = function () { v.alt = alt.value; };
+    function arrow(text, label, dx, dy) { return el('button', { type: 'button', textContent: text, 'aria-label': label, onclick: function () { shift(dx, dy); } }); }
+    paint();
+    sheet(d, PAGES[s.file][1][s.part][0] + ', spot ' + (at + 1), [
+      el('p', { className: 'muted', textContent: 'Drag the photo to choose which part shows.' + (k.panel ? ' The pale box is where the text sits.' : '') }), views,
+      el('div', { className: 'row', role: 'group', 'aria-label': 'Which part shows' }, [arrow('\u2190', 'Show more of the left', -10, 0), arrow('\u2192', 'Show more of the right', 10, 0), arrow('\u2191', 'Show more of the top', 0, -10), arrow('\u2193', 'Show more of the bottom', 0, 10), btn('Center', function () { v.pos = [50, 50]; v.name = ''; place(); })]),
+      size, warn,
+      el('div', { className: 'row' }, [btn('Choose from gallery', async function () { var c = await pick(s); if (c) use(fromCard(c)); }, 'main grow'),
+        el('label', { className: 'pick grow' }, ['New photo', file]),
+        btn('Crop and rotate', async function () {
+          warn.textContent = '';
+          try { await font(); var p = recipe(await loadPath(v.src), null); p.trim = false; p.mark = false; p.hasMark = true; p.alt = v.alt; await edit(p); } catch (e) { warn.textContent = 'This photo could not be opened for editing.'; }
+        }, 'grow')]),
+      alt ? el('label', { className: 'label', htmlFor: 'spot-alt', textContent: 'What is in the photo?' }) : '', alt || '',
+      group.length > 1 ? el('div', { className: 'row', style: 'margin-top:1rem' }, [
+        el('button', { type: 'button', className: 'grow', textContent: 'Swap with spot ' + at, disabled: at === 0, onclick: function () { swap(-1); } }),
+        el('button', { type: 'button', className: 'grow', textContent: 'Swap with spot ' + (at + 2), disabled: at === group.length - 1, onclick: function () { swap(1); } })]) : ''
+    ], [btn('Done', function () { save(); d.close(); }, 'main')], async function () { if (!dirty() || await ask('Leave without keeping your edits?', 'The edits to this spot will be lost.', 'Leave')) d.close(); });
+    if (at === 0) d.querySelectorAll('.row button').forEach(function (b) { if (b.textContent === 'Swap with spot 0') b.textContent = 'This is the first spot'; });
+    if (at === group.length - 1) d.querySelectorAll('.row button').forEach(function (b) { if (b.textContent === 'Swap with spot ' + (at + 2)) b.textContent = 'This is the last spot'; });
+    d.oncancel = function (e) { if (dirty()) { e.preventDefault(); d.querySelector('.sheet__head button').click(); } };
+  }
+
+  // Choose a gallery photo. Ones large enough for the spot come first.
+  function pick(s) {
+    return new Promise(function (ok) {
+      var d = $('picker'), n = PAGE, answer = null, end = whenClosed(d, function () { ok(answer); }), grid = el('ul', { className: 'grid' }), filter = el('select', { 'aria-label': 'Show' }), more = btn('Show more photos', function () { n += PAGE; paint(); }, 'more');
+      filter.append(el('option', { value: 'all', textContent: 'All photos' }));
+      Object.keys(CATS).forEach(function (k) { filter.append(el('option', { value: k, textContent: CATS[k] })); });
+      function fits(c) { return bigEnough(s.kind, c.w, c.h) ? 0 : 1; }
+      function paint() {
+        var list = work.cards.filter(function (c) { return filter.value === 'all' || c.tags.indexOf(filter.value) !== -1; }).map(function (c, i) { return [fits(c), i, c]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+        grid.replaceChildren.apply(grid, list.slice(0, n).map(function (x) {
+          return el('li', {}, [el('button', { type: 'button', className: 'thumb', 'aria-label': x[2].alt + (x[0] ? '. Small, may look blurry here.' : ''), onclick: function () { answer = x[2]; end(); } }, [photo(x[2].src), x[0] ? el('span', { className: 'badge', textContent: 'Small' }) : ''])]);
+        }));
+        more.classList.toggle('hidden', list.length <= n);
+      }
+      filter.onchange = function () { n = PAGE; paint(); };
+      paint();
+      sheet(d, 'Choose a photo', [el('p', { className: 'muted', textContent: 'Photos large enough for this spot come first.' }), el('div', { className: 'row' }, [filter]), grid, more]);
+    });
+  }
+
+  /* ---------- Crop and rotate ---------- */
+  function turnRight(p) { p.turn = (p.turn + 1) % 4; p.crop = { l: p.crop.b, t: p.crop.l, r: p.crop.t, b: p.crop.r }; }
+  function turnLeft(p) { p.turn = (p.turn + 3) % 4; p.crop = { l: p.crop.t, t: p.crop.r, r: p.crop.b, b: p.crop.l }; }
+
+  // Opens the editor on a recipe. Resolves to true when Done was pressed and something changed.
+  function crop(p, spotShape) {
+    return new Promise(function (ok) {
+      var d = $('editor'), stage = $('stage'), canvas = $('ed-canvas'), box = $('cut'), answer = false, ratio = 0, touchedMark = false;
+      var q = { small: p.small, img: p.img, bars: p.bars, trim: p.trim, tilt: p.tilt, turn: p.turn, crop: Object.assign({}, p.crop), mark: p.mark };
+      var first = JSON.stringify([q.trim, q.tilt, q.turn, q.crop, q.mark]);
+      var MIN = .08, view = { x: 0, y: 0, w: 1, h: 1 };
+      var shapes = [['Free', 0], ['Square', 1], ['Tall 3:4', 3 / 4], ['Wide 4:3', 4 / 3], ['Wide 16:9', 16 / 9]];
+      if (spotShape) shapes.splice(1, 0, ['Fit spot', spotShape[0] / spotShape[1]]);
+
+      function paint() { draw(q, 1100, q.small, NONE, false, canvas); layout(); }
+      function layout() {
+        var W = stage.clientWidth - 44, H = stage.clientHeight - 44, z = Math.min(W / canvas.width, H / canvas.height);
+        view.w = canvas.width * z; view.h = canvas.height * z;
+        view.x = (stage.clientWidth - view.w) / 2; view.y = (stage.clientHeight - view.h) / 2;
+        canvas.style.cssText = 'left:' + view.x + 'px;top:' + view.y + 'px;width:' + view.w + 'px;height:' + view.h + 'px';
+        frameBox();
+      }
+      function frameBox() {
+        var c = q.crop;
+        box.style.left = view.x + c.l * view.w + 'px'; box.style.top = view.y + c.t * view.h + 'px';
+        box.style.width = (1 - c.l - c.r) * view.w + 'px'; box.style.height = (1 - c.t - c.b) * view.h + 'px';
+        // The old name sits bottom right. When that corner goes, offer to add it again.
+        if (p.hasMark && !touchedMark) { q.mark = q.turn !== 0 || c.r > .03 || c.b > .03 || (q.tilt !== 0 && Math.abs(q.tilt) > 2); $('ed-mark').checked = q.mark; }
+      }
+      function controls() {
+        $('ed-tilt').value = q.tilt; $('ed-deg').textContent = q.tilt + '\u00b0'; $('ed-mark').checked = q.mark; $('ed-bars').checked = q.trim;
+        $('ed-bars-row').classList.toggle('hidden', !hasBars(q.bars));
+        $('shapes').replaceChildren.apply($('shapes'), shapes.map(function (s) {
+          var b = btn(s[0], function () { shape(s[1]); controls(); $('shapes').querySelector('[aria-pressed=true]').focus(); });
+          b.setAttribute('aria-pressed', String(s[1] === ratio));
+          return b;
+        }));
+        box.querySelectorAll('.grip--n,.grip--s,.grip--e,.grip--w').forEach(function (g) { g.classList.toggle('hidden', !!ratio); });
+      }
+      // Largest area of the wanted shape around the middle of the current one.
+      function shape(r) {
+        ratio = r;
+        if (!r) return;
+        var c = q.crop, cx = (c.l + 1 - c.r) / 2, cy = (c.t + 1 - c.b) / 2, k = r * canvas.height / canvas.width, w = Math.min(1, k), h = w / k;
+        cx = clamp(cx, w / 2, 1 - w / 2); cy = clamp(cy, h / 2, 1 - h / 2);
+        q.crop = { l: cx - w / 2, r: 1 - cx - w / 2, t: cy - h / 2, b: 1 - cy - h / 2 };
+        frameBox();
+      }
+      function move(c, dx, dy) {
+        dx = clamp(dx, -c.l, c.r); dy = clamp(dy, -c.t, c.b);
+        q.crop = { l: c.l + dx, r: c.r - dx, t: c.t + dy, b: c.b - dy };
+        frameBox();
+      }
+      function resize(c, side, dx, dy) {
+        var n = { l: c.l, r: c.r, t: c.t, b: c.b };
+        if (side.indexOf('w') !== -1) n.l = clamp(c.l + dx, 0, 1 - c.r - MIN);
+        if (side.indexOf('e') !== -1) n.r = clamp(c.r - dx, 0, 1 - c.l - MIN);
+        if (side.indexOf('n') !== -1) n.t = clamp(c.t + dy, 0, 1 - c.b - MIN);
+        if (side.indexOf('s') !== -1) n.b = clamp(c.b - dy, 0, 1 - c.t - MIN);
+        if (ratio) {
+          var k = ratio * canvas.height / canvas.width, west = side.indexOf('w') !== -1, north = side.indexOf('n') !== -1;
+          var w = Math.max(1 - n.l - n.r, (1 - n.t - n.b) * k), roomW = west ? 1 - c.r : 1 - c.l, roomH = north ? 1 - c.b : 1 - c.t;
+          w = clamp(w, MIN, Math.min(roomW, roomH * k));
+          var h = w / k;
+          if (west) n.l = 1 - c.r - w; else n.r = 1 - c.l - w;
+          if (north) n.t = 1 - c.b - h; else n.b = 1 - c.t - h;
+        }
+        q.crop = n;
+        frameBox();
+      }
+      function turned() { ratio = 0; paint(); controls(); }
+
+      box.replaceChildren.apply(box, [['nw', 'Top left corner'], ['n', 'Top edge'], ['ne', 'Top right corner'], ['e', 'Right edge'], ['se', 'Bottom right corner'], ['s', 'Bottom edge'], ['sw', 'Bottom left corner'], ['w', 'Left edge']].map(function (g) {
+        var b = el('button', { type: 'button', className: 'grip grip--' + g[0], 'aria-label': g[1] + '. Arrow keys move it.' });
+        b.dataset.side = g[0];
+        b.style.left = g[0].indexOf('w') !== -1 ? '0' : g[0].indexOf('e') !== -1 ? '100%' : '50%';
+        b.style.top = g[0].indexOf('n') !== -1 ? '0' : g[0].indexOf('s') !== -1 ? '100%' : '50%';
+        b.style.transform = 'translate(-50%, -50%)';
+        b.style.cursor = { nw: 'nwse', se: 'nwse', ne: 'nesw', sw: 'nesw', n: 'ns', s: 'ns', e: 'ew', w: 'ew' }[g[0]] + '-resize';
+        return b;
+      }));
+      box.onpointerdown = function (e) {
+        if (e.button) return;
+        var side = e.target.dataset.side, x = e.clientX, y = e.clientY, c = q.crop;
+        e.preventDefault();
+        box.setPointerCapture(e.pointerId);
+        box.onpointermove = function (m) {
+          if (m.pointerId !== e.pointerId) return;
+          var dx = (m.clientX - x) / view.w, dy = (m.clientY - y) / view.h;
+          if (side) resize(c, side, dx, dy); else move(c, dx, dy);
+        };
+        box.onpointerup = box.onpointercancel = function (m) { if (m.pointerId === e.pointerId) box.onpointermove = null; };
+      };
+      box.onkeydown = function (e) {
+        var a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+        if (!a) return;
+        e.preventDefault();
+        var side = e.target.dataset.side, n = e.shiftKey ? .05 : .01;
+        if (side) resize(q.crop, side, a[0] * n, a[1] * n); else move(q.crop, a[0] * n, a[1] * n);
+      };
+      function tilt(v) { q.tilt = clamp(v, -15, 15); paint(); if (ratio) shape(ratio); $('ed-tilt').value = q.tilt; $('ed-deg').textContent = q.tilt + '\u00b0'; }
+      $('ed-tilt').oninput = function () { tilt(Number(this.value)); };
+      $('ed-less').onclick = function () { tilt(q.tilt - .5); };
+      $('ed-more').onclick = function () { tilt(q.tilt + .5); };
+      $('ed-left').onclick = function () { turnLeft(q); turned(); };
+      $('ed-right').onclick = function () { turnRight(q); turned(); };
+      $('ed-bars').onchange = function () { q.trim = this.checked; paint(); };
+      $('ed-mark').onchange = function () { touchedMark = true; q.mark = this.checked; };
+      $('ed-reset').onclick = function () { q.tilt = 0; q.turn = 0; q.crop = { l: 0, t: 0, r: 0, b: 0 }; touchedMark = false; q.trim = !p.hasMark && hasBars(q.bars); q.mark = !p.hasMark; turned(); };
+      $('ed-cancel').onclick = function () { end(); };
+      $('ed-done').onclick = function () {
+        answer = p.url !== null || JSON.stringify([q.trim, q.tilt, q.turn, q.crop, q.mark]) !== first;
+        if (answer) { p.trim = q.trim; p.tilt = q.tilt; p.turn = q.turn; p.crop = q.crop; p.mark = q.mark; }
+        end();
+      };
+      var watch = new ResizeObserver(layout);
+      var end = whenClosed(d, function () { watch.disconnect(); canvas.width = canvas.height = 0; ok(answer); });
+      open(d);
+      paint(); controls();
+      watch.observe(stage);
+      box.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- More menu and setup ---------- */
+  $('menu').onclick = function () {
+    var d = $('sheet'), key = read(KEY);
+    d.oncancel = null;
+    sheet(d, 'More', [
+      base ? el('div', {}, [el('h2', { textContent: 'Undo the last publish' }), el('p', { className: 'muted', textContent: 'Puts the website back to how it was before the last change made here.' }), btn('Undo last publish', function () { d.close(); undoPublish(); })]) : '',
+      el('div', { style: 'margin-top:1.75rem' }, [el('h2', { textContent: 'Practice' }), el('p', { className: 'muted', textContent: PRACTICE ? 'You are practicing now. Nothing changes the real website.' : 'Try everything without changing the real website.' }),
+        el('a', { href: PRACTICE ? 'upload.html' : 'upload.html?practice', textContent: PRACTICE ? 'Leave practice mode' : 'Open practice mode' })]),
+      el('div', { style: 'margin-top:1.75rem' }, [el('h2', { textContent: 'See the website' }), el('p', {}, [el('a', { href: 'index.html', textContent: 'Homepage' }), ' and ', el('a', { href: 'gallery.html', textContent: 'gallery' })])]),
+      key && !PRACTICE ? el('div', { style: 'margin-top:1.75rem' }, [el('h2', { textContent: 'This device' }), btn('Remove the access key', async function () {
+        if (await ask('Remove the access key?', 'You will need the key again to change photos from this device.', 'Remove')) { write(KEY, null); steps = []; news = []; location.reload(); }
+      }, 'link')]) : ''
+    ]);
+  };
+  async function undoPublish() {
+    if (PRACTICE) { say('Practice mode does not publish, so there is nothing to undo here. Use Undo at the bottom instead.', true); return; }
+    if (steps.length) { say('Publish or undo the changes you are making now first.'); return; }
+    var head, last;
+    try { head = (await api('/git/ref/heads/main')).object.sha; last = await api('/git/commits/' + head); } catch (e) { say(e.message || 'Something went wrong. Please try again.'); return; }
+    if (last.message.indexOf(MARK) !== 0 || last.parents.length !== 1) { say('The last change to the website was not made here, so it cannot be undone from this page. Please ask for help.'); return; }
+    var when = new Date(last.committer.date).toLocaleString(undefined, { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    if (!await ask('Undo the last publish?', 'It was made on ' + when + ': ' + last.message.slice(MARK.length) + '. Doing this again brings it back.', 'Undo it')) return;
+    await busy('Putting it back', async function () {
+      progress('Updating the website', .5);
+      var tree = (await api('/git/commits/' + last.parents[0].sha)).tree.sha;
+      var c = await api('/git/commits', 'POST', { message: MARK + 'undo (' + last.message.slice(MARK.length, 90) + ')', tree: tree, parents: [head] });
+      await api('/git/refs/heads/main', 'PATCH', { sha: c.sha, force: false });
+      start(await getPages(c.sha));
+      say('The last publish was undone. The website updates in a few minutes.', true);
+    });
+  }
+
+  $('setup-form').onsubmit = async function (e) {
     e.preventDefault();
     var k = $('key').value.trim();
     if (!/^[\w-]{20,}$/.test(k)) { say('That does not look like an access key. Copy the whole key and try again.'); return; }
@@ -474,16 +1506,14 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
       var r = await api('');
       if (!r.permissions || !r.permissions.push) throw new Problem('This access key can look at the website but not change it. Ask for a new one.');
       $('key').value = '';
-      show('choose');
+      load();
     } catch (err) { write(KEY, null); say(err.message); }
-  });
-  $('forget').addEventListener('click', function () {
-    if (window.confirm('Remove the access key? You will need it again to add photos.')) { write(KEY, null); show('setup'); }
-  });
-  $('again').addEventListener('click', function () { show('choose'); });
-  window.addEventListener('beforeunload', function (e) { if (working || photos.length) e.preventDefault(); });
+  };
+  $('retry').onclick = load;
+  window.addEventListener('beforeunload', function (e) { if (working || news.length || steps.length) e.preventDefault(); });
 
-  show(read(KEY) ? 'choose' : 'setup');
+  $('practice').classList.toggle('hidden', !PRACTICE);
+  if (PRACTICE || read(KEY)) load(); else show('setup');
 })();
 </script>
 </body>

@@ -16,7 +16,7 @@
 
 The first run creates a private Python environment in ~/.cache/ladoo-lights.
 """
-import argparse, hashlib, html, os, re, subprocess, sys, tempfile
+import argparse, hashlib, html, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ENV = Path.home() / '.cache' / 'ladoo-lights' / 'venv'
@@ -53,9 +53,8 @@ pillow_heif.register_heif_opener()
 ROOT = Path(__file__).resolve().parents[4]
 GALLERY = ROOT / 'gallery.html'
 START, END = '<!-- AUTOGALLERY:START -->', '<!-- AUTOGALLERY:END -->'
-CATEGORIES = ['weddings', 'home-functions', 'pujas',
-              'stages-and-backdrops', 'garlands', 'tables-and-welcome',
-              'outdoor-events', 'cultural-events', 'birthdays-and-graduations']
+_cats = re.search(r'id="gallery-categories">(.*?)</script>', GALLERY.read_text(), re.S)
+CATEGORIES = list(json.loads(_cats[1])) if _cats else []
 WATERMARK = 'Ladoo and Lights'
 CARD = re.compile(r'<div class="break-inside-avoid".*?</div>', re.S)
 

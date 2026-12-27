@@ -71,7 +71,7 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
   - `garlands`: garlands shown on their own
   - `tables-and-welcome`: centerpieces, gift and food tables, carts, signs, venue entrances
   - `outdoor-events`, `cultural-events` (dance, music, community), `birthdays-and-graduations`
-  - To add a new one, update `CATEGORY_NAMES` in `site.js`, `CATEGORIES` in `photos.py` and the default list in `admin.html`.
+  - The owners can add, rename and remove categories in the photo manager, so check the current list first. It is the `gallery-categories` line in `gallery.html`, in menu order, and everything else reads it from there. Keep it plain ASCII.
 - `--alt`: say what is in the photo in one plain sentence, under about 125 characters, such as "Gold pillar mandap with a red and white rose canopy". It is read aloud to blind visitors and used by Google. No names of clients.
 
 ## Homepage, banners and other pages
@@ -98,7 +98,7 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
 - **Inquiry form:** keep the Formspree address, the field names (`name`, `email`, `event_type`, `event_date`, `message`, `_gotcha`) and `data-form`.
 - **gallery.html:** keep the `AUTOGALLERY` comments, `id="autoGalleryGrid"` and plain ASCII text. Use the photo tool instead of editing cards by hand.
 - `CNAME`, `admin.html`, `upload.html`, `holder.html`: leave alone unless asked.
-- **Upload page** (`upload.html`): the family adds photos from their phones here, and they go straight to `main` at the top of the gallery as `upload-*.jpg`. So pull before every change, and offer to move the best ones up and ordinary ones down. Its category list must match `CATEGORY_NAMES` in `site.js`. Setup steps are in `UPLOAD_SETUP.md`.
+- **Photo manager** (`upload.html`): the family adds, crops, tags, reorders and removes gallery photos here, and changes the photos on the homepage and other pages. It publishes straight to `main` with messages that start with `Photos: `, so pull before every change. It finds photo spots with the selectors in its `PAGES` list and expects one gallery card per photo, so after changing the layout of a page, open it in practice mode (`upload.html?practice`, or any local preview) and check the Website tab. It is one self-contained file, with no use of `site.css` or `site.js`. Setup steps are in `UPLOAD_SETUP.md`.
 - **Privacy:** Google Analytics loads only after the visitor agrees. The owner chose to load the Instagram feed for everyone, and the cookie notice and `privacy.html` say so. If either changes, update both and rename `CONSENT_KEY` in `site.js` so visitors see the new notice. Anything else new that loads from another company needs the same treatment and a line in `privacy.html`.
 - **Accessibility:** every photo has a description, text contrast is at least 4.5:1, everything works by keyboard, and motion stops for people who ask for reduced motion.
 - Never put passwords, tokens, client contact details or private addresses in the repository. Everything in it is public.
