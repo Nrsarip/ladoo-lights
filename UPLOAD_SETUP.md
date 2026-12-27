@@ -24,7 +24,7 @@ The page is https://ladooandlights.com/upload.html. Each phone or computer needs
 
 ## What it does
 
-- **Add:** put up to 20 new photos in the gallery at a time.
+- **Add:** put up to 20 new photos in the gallery at a time. Each photo gets its own categories, or set one for all of them.
 - **Gallery:** crop, rotate, describe, tag, reorder or remove photos. Use **Select** to change many at once.
 - **Edit categories** (in Gallery): add, rename, reorder or remove the categories visitors browse by. Removing one never deletes photos.
 - **Website:** change the photos on the homepage and other pages. **Pick new photos for me** refreshes the slideshow or the photo wall.

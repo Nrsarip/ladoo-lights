@@ -16,104 +16,151 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root { --red: #c40f0f; --red-dark: #a30c0c; --ink: #1b0d0d; --muted: #5a4a4a; --line: #e6dcdc; --field: #7d6d6d; --surface: #f8f6f6; --gold: #d4af37; --tabs: 4.25rem; --safe: env(safe-area-inset-bottom, 0px); }
+:root { --red: #c40f0f; --red-dark: #a30c0c; --ink: #1b0d0d; --muted: #5a4a4a; --line: #e9e1e1; --edge: #cfc3c3; --field: #7d6d6d; --surface: #f8f6f6; --gold: #d4af37; --tabs: 4rem; --side: 1.15rem; --safe: env(safe-area-inset-bottom, 0px); }
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: #fff; font: 400 1.0625rem/1.5 "Manrope", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 1rem/1.5 "Manrope", system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
 body.locked { overflow: hidden; }
 .hidden { display: none !important; }
-h1 { margin: 0 0 .3rem; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.02em; }
-h2 { margin: 0 0 .2rem; font-size: 1.2rem; line-height: 1.3; }
+h1 { margin: 0 0 .25rem; font-size: 1.7rem; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+h2 { margin: 0 0 .15rem; font-size: 1.15rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 h1:focus, h2:focus { outline: none; }
 p { margin: 0 0 1rem; }
 a { color: var(--red); }
-.muted { color: var(--muted); font-size: .95rem; }
-button, .pick, select { min-height: 2.9rem; padding: .5rem 1rem; border: 1px solid var(--field); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; line-height: 1.25; }
-button, .pick { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-align: center; cursor: pointer; touch-action: manipulation; }
-button:hover, .pick:hover { background: var(--surface); }
-button:disabled { color: var(--field); border-color: var(--line); cursor: default; }
-.main { border-color: var(--red); background: var(--red); color: #fff; }
-.main:hover { background: var(--red-dark); }
-.main:disabled { border-color: var(--field); background: var(--field); color: #fff; }
-.big { width: 100%; min-height: 3.75rem; font-size: 1.1rem; }
-.link { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: var(--red); text-decoration: underline; }
-.link:hover { background: none; }
+.muted { color: var(--muted); font-size: .94rem; }
 .warn { color: var(--red); }
+.icon { flex: none; width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons and fields */
+button, .pick, select { min-height: 2.75rem; padding: .45rem 1rem; border: 1px solid var(--edge); border-radius: 3px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; line-height: 1.25; }
+button, .pick { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-align: center; cursor: pointer; touch-action: manipulation; transition: background-color .15s, border-color .15s; }
+button:hover, .pick:hover { border-color: var(--ink); }
+button:disabled { color: var(--field); border-color: var(--line); background: #fff; cursor: default; }
+.main { border-color: var(--red); background: var(--red); color: #fff; }
+.main:hover { border-color: var(--red-dark); background: var(--red-dark); }
+.main:disabled { border-color: var(--field); background: var(--field); color: #fff; }
+.big { width: 100%; min-height: 3.4rem; font-size: 1.05rem; }
+.link { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: var(--red); }
+.link:hover { text-decoration: underline; }
+select { padding-right: 2.4rem; border-color: var(--field); appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231b0d0d' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right .95rem center / .75rem; }
 :focus-visible, .pick:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
 .pick { position: relative; overflow: hidden; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 0; cursor: pointer; }
-input[type=text], input[type=password] { width: 100%; min-height: 2.9rem; padding: .5rem .75rem; border: 1px solid var(--field); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; }
-input[type=checkbox] { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--red); }
+input[type=text], input[type=password] { width: 100%; min-height: 2.75rem; padding: .5rem .8rem; border: 1px solid var(--field); border-radius: 3px; background: #fff; color: var(--ink); font: inherit; }
+input::placeholder { color: #756666; opacity: 1; }
+input[type=checkbox] { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--red); }
 input[type=range] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--red); }
-.label { display: block; margin: 1rem 0 .3rem; font-weight: 700; }
-fieldset { min-width: 0; margin: 1rem 0 0; padding: 0; border: 0; }
-legend { padding: 0; font-weight: 700; }
+.label { display: block; margin: 0 0 .35rem; font-size: .94rem; font-weight: 600; }
+.field { margin-top: 1.25rem; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .row > .grow { flex: 1 1 9rem; }
-.box { margin: 1rem 0; padding: .9rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--gold); background: var(--surface); }
-.box p:last-child { margin: 0; }
+.check { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; cursor: pointer; }
+.box { margin: 0 0 1.5rem; padding: .85rem 1.1rem; border-left: 3px solid var(--gold); background: var(--surface); }
 .box--bad { border-left-color: var(--red); }
 
-/* Frame: tabs along the bottom on phones, along the top on computers */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: calc(.7rem + env(safe-area-inset-top, 0px)) 1.1rem .7rem; border-bottom: 2px solid var(--gold); }
-.top strong { font-weight: 800; }
-.practice { padding: .5rem 1.1rem; background: var(--ink); color: #fff; font-size: .95rem; font-weight: 600; }
-main { max-width: 84rem; margin: 0 auto; padding: 1.4rem 1.1rem calc(var(--tabs) + 7rem + var(--safe)); }
-.narrow { max-width: 40rem; margin-inline: auto; }
+/* Category chips */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { min-height: 2.5rem; padding: .3rem .85rem; border-radius: 1.25rem; font-size: .92rem; }
+.chip[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.chip[aria-pressed=mixed] { border-color: var(--ink); border-style: dashed; }
+.chip[aria-pressed=true]::before { content: "\2713"; font-weight: 800; }
+
+/* Header: tabs sit along the bottom on phones and in the header on computers */
+.top { position: relative; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: calc(.55rem + env(safe-area-inset-top, 0px)) var(--side) .55rem; border-bottom: 1px solid var(--line); background: #fff; }
+.brand { display: flex; align-items: center; gap: .75rem; margin-right: auto; }
+.brand img { display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.brand strong { display: block; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.brand span { display: block; color: var(--muted); font-size: .86rem; line-height: 1.25; }
+.practice { margin: 0; padding: .5rem var(--side); border-bottom: 1px solid var(--gold); background: #fbf6e6; font-size: .92rem; text-align: center; }
+main { max-width: 80rem; margin: 0 auto; padding: 1.6rem var(--side) calc(var(--tabs) + 7rem + var(--safe)); }
+.narrow { max-width: 36rem; margin-inline: auto; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.25rem; }
+.head p { margin: 0; }
 .tabs { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: var(--safe); border-top: 1px solid var(--line); background: #fff; }
-.tabs button { min-height: var(--tabs); flex-direction: column; gap: .15rem; border: 0; border-top: 3px solid transparent; font-size: .95rem; }
-.tabs button[aria-current] { border-top-color: var(--red); color: var(--red); }
-.tabs svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.bar { position: fixed; z-index: 21; inset: auto 0 calc(var(--tabs) + var(--safe)); padding: .6rem 1.1rem; border-top: 2px solid var(--gold); background: #fff; }
-.bar__in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: 84rem; margin: 0 auto; }
-.bar p { flex: 1 1 10rem; margin: 0; font-weight: 700; line-height: 1.3; }
+.tabs button { min-height: var(--tabs); flex-direction: column; gap: .15rem; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: .86rem; }
+.tabs button[aria-current] { color: var(--red); font-weight: 700; }
+.tabs .icon { width: 1.5rem; height: 1.5rem; }
+.bar { position: fixed; z-index: 19; inset: auto 0 calc(var(--tabs) + var(--safe)); padding: .6rem max(var(--side), calc((100vw - 80rem) / 2 + var(--side))); background: var(--ink); color: #fff; }
+.bar__in { display: flex; align-items: center; gap: .5rem; }
+.bar p { flex: 1; margin: 0; font-size: .96rem; font-weight: 600; line-height: 1.3; }
+.bar #back { border-color: #8f8080; background: none; color: #fff; }
+.bar #back:hover { border-color: #fff; }
+.bar :focus-visible { outline-color: var(--gold); }
 @media (min-width: 60rem) {
-  main { padding: 2rem 2rem 8rem; }
-  .top { padding-inline: 2rem; }
-  .tabs { position: sticky; top: 0; inset: 0 0 auto; display: flex; justify-content: center; gap: 1rem; border: 0; border-bottom: 1px solid var(--line); }
-  .tabs button { flex-direction: row; min-height: 3.5rem; padding-inline: 1.5rem; border-top: 0; border-bottom: 3px solid transparent; font-size: 1.05rem; }
+  :root { --side: 2.5rem; }
+  .top { position: sticky; top: 0; min-height: 4.5rem; padding-block: 0; padding-inline: max(var(--side), calc((100vw - 80rem) / 2 + var(--side))); }
+  .tabs { position: static; align-self: stretch; display: flex; gap: .5rem; padding: 0; border: 0; }
+  .tabs button { flex-direction: row; gap: .5rem; min-height: 100%; padding-inline: 1.1rem; border-bottom: 3px solid transparent; border-top: 3px solid transparent; font-size: 1rem; }
+  .tabs button:hover { color: var(--ink); }
   .tabs button[aria-current] { border-bottom-color: var(--red); }
+  .tabs .icon { width: 1.25rem; height: 1.25rem; }
+  main { padding-top: 2.5rem; padding-bottom: 8rem; }
+  h1 { font-size: 2.1rem; }
   .bar { bottom: 0; }
-  .bar p { flex: 1 1 auto; }
 }
 
 /* Photo grids */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
-.thumb { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: var(--line); aspect-ratio: 1; overflow: hidden; }
-.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.thumb { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 2px; background: var(--line); aspect-ratio: 1; overflow: hidden; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; transition: opacity .15s; }
+@media (hover: hover) { .thumb:hover img { opacity: .82; } }
 .thumb[aria-pressed=true] { outline: 4px solid var(--red); outline-offset: -4px; }
-.thumb[aria-pressed=true]::after { content: "\2713"; position: absolute; top: .4rem; right: .4rem; width: 1.7rem; height: 1.7rem; background: var(--red); color: #fff; line-height: 1.7rem; font-weight: 800; }
+.thumb[aria-pressed=true]::after { content: "\2713"; position: absolute; top: .45rem; right: .45rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--red); color: #fff; font-size: .95rem; line-height: 1.6rem; font-weight: 800; }
 .thumb[aria-pressed=true]:focus-visible { outline-color: var(--ink); }
 .thumb[aria-pressed=true] img { opacity: .75; }
 .thumb.drop { box-shadow: -6px 0 0 var(--red); overflow: visible; }
-.badge { position: absolute; left: 0; bottom: 0; padding: .1rem .45rem; background: #fff; color: var(--ink); font-size: .8rem; font-weight: 700; line-height: 1.5; }
-.tools { position: sticky; z-index: 5; top: 0; margin: .8rem -1.1rem 0; padding: .6rem 1.1rem; border-bottom: 1px solid var(--line); background: #fff; }
+.badge { position: absolute; left: .35rem; bottom: .35rem; min-width: 1.55rem; padding: 0 .4rem; border-radius: .8rem; background: #fff; color: var(--ink); font-size: .78rem; font-weight: 700; line-height: 1.5rem; }
+.tools { position: sticky; z-index: 5; top: 0; margin: 0 calc(var(--side) * -1); padding: .6rem var(--side); border-bottom: 1px solid var(--line); background: #fff; }
 .tools select { flex: 1 1 11rem; min-width: 0; }
-.more { margin: 1.25rem auto 0; display: flex; }
-@media (min-width: 40rem) { .grid { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem; } }
-@media (min-width: 60rem) { .tools { top: 3.55rem; margin-inline: 0; padding-inline: 0; } }
+.more { margin: 1.5rem auto 0; display: flex; }
+@media (min-width: 40rem) { .grid { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .6rem; } }
+@media (min-width: 60rem) { .tools { top: 4.5rem; margin-inline: 0; padding-inline: 0; } .tools select { flex: 0 1 22rem; margin-right: auto; } }
 
-/* New photos */
-.news { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-.new { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem; align-items: start; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-.new .thumb { aspect-ratio: auto; }
-.new .thumb img { height: auto; max-height: 11rem; object-fit: contain; }
-.new .row button { flex: 1 1 5rem; padding-inline: .6rem; }
-.new .label { margin-top: .6rem; }
-@media (min-width: 60rem) { #new-work { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; } #new-work > div { position: sticky; top: 5rem; } }
+/* Add */
+.dropzone { display: grid; justify-items: center; gap: .35rem; padding: 2.4rem 1.25rem; border: 1.5px dashed var(--field); border-radius: 4px; background: var(--surface); text-align: center; }
+.dropzone.over { border-color: var(--red); background: #fff; }
+.dropzone > .icon { width: 2.4rem; height: 2.4rem; margin-bottom: .4rem; color: var(--red); stroke-width: 1.4; }
+.dropzone p { margin: 0 0 .9rem; }
+.dropzone .pick { min-width: 13rem; min-height: 3.1rem; }
+.has-news .dropzone { grid-template-columns: 1fr auto; justify-items: start; align-items: center; padding: .8rem 1rem; text-align: left; }
+.has-news .dropzone > .icon, .has-news .dropzone p { display: none; }
+.has-news .dropzone .pick { min-width: 0; min-height: 2.75rem; border-color: var(--edge); background: #fff; color: var(--ink); }
+.latest { margin-top: 2.5rem; }
+.latest .grid { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 40rem) { .latest .grid { grid-template-columns: repeat(6, 1fr); } }
+.work { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.panel { padding: 1.1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.panel p { margin-bottom: .8rem; }
+.news { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.new { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .9rem 1rem; align-items: start; padding: 1rem; border: 1px solid var(--line); border-radius: 4px; }
+.new.needs { border-color: var(--red); }
+.new .thumb { aspect-ratio: 1; background: var(--surface); }
+.new .thumb img { object-fit: contain; }
+.new__title { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; }
+.new__title h2 { margin: 0; font-size: 1.05rem; }
+.new__rest { grid-column: 1 / -1; }
+.new .field { margin-top: 1rem; }
+.need { font-size: .94rem; font-weight: 600; margin: .5rem 0 0; }
+@media (min-width: 40rem) { .new { grid-template-columns: 13rem minmax(0, 1fr); padding: 1.25rem; gap: 0 1.5rem; } .new .thumb { grid-row: span 2; } .new__rest { grid-column: 2; } }
+@media (min-width: 60rem) { .work { grid-template-columns: minmax(0, 1fr) 21rem; gap: 2rem; align-items: start; } .work > .side { grid-column: 2; grid-row: 1; position: sticky; top: 6rem; } .work > .news { grid-column: 1; grid-row: 1; } }
 
-/* Categories */
-.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.5rem; }
-.cats label, .check { display: flex; align-items: center; gap: .75rem; min-height: 2.9rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+/* Row of actions with an icon over each name */
+.acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; border: 1px solid var(--edge); border-radius: 4px; overflow: hidden; }
+.acts > * { min-height: 3.9rem; padding: .45rem .2rem; flex-direction: column; gap: .25rem; border: 0; border-radius: 0; font-size: .86rem; line-height: 1.2; }
+.acts > * + * { border-left: 1px solid var(--line); }
+.acts > *:hover { background: var(--surface); }
+.acts > :focus-visible, .acts > .pick:focus-within { outline-offset: -3px; }
+.acts--small > * { min-height: 3.3rem; }
 
+/* Categories list */
 .catlist { margin: 1.25rem 0 0; padding: 0; list-style: none; }
-.cat { display: grid; gap: .5rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+.cat { display: grid; gap: .5rem; padding: .9rem 0; border-top: 1px solid var(--line); }
 .cat button { padding-inline: .9rem; }
 
 /* Website pages */
-.part { margin-top: 1.75rem; }
-.part__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .6rem; }
+.part { margin-top: 2.25rem; }
+.part__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .7rem; }
 .part__head p { margin: 0; }
-.spots { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.spots { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin: .9rem 0 0; padding: 0; list-style: none; }
 .spots--slide > :first-child { grid-column: 1 / -1; }
 .spots--slide .thumb { aspect-ratio: 16 / 9; }
 .spots--tiles { grid-auto-rows: 24vw; grid-auto-flow: dense; }
@@ -123,42 +170,49 @@ main { max-width: 84rem; margin: 0 auto; padding: 1.4rem 1.1rem calc(var(--tabs)
 .spots--other .thumb { aspect-ratio: 4 / 3; }
 .placing .spots .thumb { outline: 3px dashed var(--red); outline-offset: -3px; }
 @media (min-width: 40rem) {
-  .spots { grid-template-columns: repeat(4, 1fr); }
+  .spots { grid-template-columns: repeat(4, 1fr); gap: .6rem; }
   .spots--slide > :first-child { grid-column: span 2; grid-row: span 2; }
   .spots--tiles { grid-auto-rows: clamp(6rem, 13vw, 12rem); }
 }
 
 /* Panels: full screen on phones, along the right side on computers */
 dialog { padding: 0; border: 0; color: var(--ink); background: #fff; }
-dialog::backdrop { background: rgba(27, 13, 13, .6); }
+dialog::backdrop { background: rgba(27, 13, 13, .55); }
 .sheet { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; overscroll-behavior: contain; }
 .sheet[open] { display: flex; flex-direction: column; }
-.sheet__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: calc(.5rem + env(safe-area-inset-top, 0px)) 1.1rem .5rem; border-bottom: 1px solid var(--line); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: calc(.45rem + env(safe-area-inset-top, 0px)) var(--side) .45rem; border-bottom: 1px solid var(--line); }
 .sheet__head h2 { margin: 0; }
-.sheet__body { flex: 1; overflow-y: auto; padding: 1rem 1.1rem 2rem; }
-.sheet__foot { display: flex; gap: .5rem; padding: .6rem 1.1rem calc(.6rem + var(--safe)); border-top: 1px solid var(--line); }
-.sheet__foot button { flex: 1; }
-.sheet__photo { display: block; max-width: 100%; max-height: 42vh; margin: 0 auto .8rem; background: var(--surface); }
-@media (min-width: 60rem) { .sheet { width: 32rem; margin-left: auto; } .sheet--wide { width: 58rem; } }
-.ask { width: min(27rem, 100% - 2rem); padding: 1.4rem; }
-.ask .row { margin-top: 1.25rem; }
+.sheet__body { flex: 1; overflow-y: auto; padding: 1.25rem var(--side) 2rem; }
+.sheet__foot { display: flex; gap: .5rem; padding: .7rem var(--side) calc(.7rem + var(--safe)); border-top: 1px solid var(--line); }
+.sheet__foot button { flex: 1; min-height: 3rem; }
+.sheet__photo { display: block; max-width: 100%; max-height: 42vh; margin: 0 auto 1rem; border-radius: 2px; background: var(--surface); }
+@media (min-width: 60rem) { .sheet { --side: 1.75rem; width: 33rem; margin-left: auto; } .sheet--wide { width: 58rem; } }
+.ask { width: min(27rem, 100% - 2rem); padding: 1.6rem; border-radius: 4px; }
+.ask h2 { margin-bottom: .5rem; }
+.ask .row { margin-top: 1.4rem; }
 .ask .row button { flex: 1; }
 .wait { text-align: center; }
-progress { width: 100%; height: .75rem; accent-color: var(--red); }
+progress { width: 100%; height: .6rem; accent-color: var(--red); }
+.menu > div { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.menu > div:first-child { padding-top: 0; }
+.menu > div:last-child { border: 0; }
+.menu p { margin-bottom: .7rem; }
 
 /* What shows in a spot */
-.views { display: flex; align-items: flex-end; justify-content: center; gap: .9rem; margin-bottom: .4rem; }
+.views { display: flex; align-items: flex-end; justify-content: center; gap: .9rem; padding: 1.1rem .5rem .8rem; background: var(--surface); }
 .views figure { margin: 0; }
-.views figcaption { font-size: .9rem; color: var(--muted); text-align: center; }
+.views figcaption { margin-top: .4rem; font-size: .88rem; color: var(--muted); text-align: center; }
 .view { position: relative; overflow: hidden; background: var(--line); cursor: grab; touch-action: none; }
 .view:active { cursor: grabbing; }
 .view img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .view i { position: absolute; left: 2%; bottom: 4%; width: 38%; height: 58%; background: rgba(255, 255, 255, .6); pointer-events: none; }
+.nudge { justify-content: center; margin: .7rem 0 1.25rem; }
+.nudge button { min-width: 2.75rem; padding-inline: .7rem; }
 
 /* Crop and rotate */
 .editor { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; background: #171010; color: #fff; }
 .editor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-.editor button { border-color: #8f8080; background: #2a2020; color: #fff; }
+.editor button { border-color: #5c4d4d; background: #2a2020; color: #fff; }
 .editor button:hover { background: #3a2e2e; }
 .editor button.main { border-color: var(--red); background: var(--red); }
 .editor button[aria-pressed=true] { border-color: #fff; background: #fff; color: var(--ink); }
@@ -193,63 +247,68 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
 </style>
 </head>
 <body>
-<header class="top"><strong>Ladoo and Lights</strong><button class="link" id="menu" type="button">More</button></header>
-<p id="practice" class="practice hidden" role="note">Practice mode. Try anything you like, nothing here changes the real website.</p>
-<nav class="tabs hidden" id="tabs" aria-label="Sections">
-  <button type="button" data-tab="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
-  <button type="button" data-tab="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Gallery</button>
-  <button type="button" data-tab="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M9 9v10"/></svg>Website</button>
-</nav>
+<svg class="hidden" aria-hidden="true"><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-gallery" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="i-site" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M9 9v10"/></symbol><symbol id="i-photos" viewBox="0 0 24 24"><path d="M7 7V4h14v13h-3M3 7h15v13H3z"/><path d="M3 17l4.5-4.5L11 16l2.500-2.500L18 18"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15"/></symbol><symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></symbol><symbol id="i-remove" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol></svg>
+<header class="top">
+  <div class="brand"><img src="/assets/site/upload-icon-180.png" alt="" width="40" height="40"><div><strong>Ladoo and Lights</strong><span>Photo Manager</span></div></div>
+  <nav class="tabs hidden" id="tabs" aria-label="Sections">
+    <button type="button" data-tab="add"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg>Add photos</button>
+    <button type="button" data-tab="gallery"><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg>Gallery</button>
+    <button type="button" data-tab="site"><svg class="icon" aria-hidden="true"><use href="#i-site"/></svg>Website</button>
+  </nav>
+  <button class="link" id="menu" type="button">More</button>
+</header>
+<p id="practice" class="practice hidden" role="note"><strong>Practice mode.</strong> Nothing here changes the real website.</p>
 <main>
-<div id="message" class="box narrow hidden" role="alert"></div>
+<div id="message" class="box hidden" role="alert"></div>
 
 <section id="setup" class="narrow hidden">
   <h1 tabindex="-1">One-time setup</h1>
-  <p>Paste the access key for this phone or computer. You only do this once.</p>
-  <form id="setup-form">
+  <p class="muted">Paste the access key for this phone or computer. You only do this once.</p>
+  <form id="setup-form" class="panel">
     <label class="label" for="key">Access key</label>
     <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-    <p class="muted">The key stays on this device. Never text or email it to anyone.</p>
+    <p class="muted" style="margin-top:.5rem">The key stays on this device. Never text or email it to anyone.</p>
     <button class="main big" type="submit">Save key</button>
   </form>
-  <p><a href="upload.html?practice">Try it without a key</a></p>
+  <p style="margin-top:1rem"><a href="upload.html?practice">Try it without a key</a></p>
 </section>
 
 <section id="loading" class="narrow wait hidden"><h1 tabindex="-1">Getting your photos</h1><p class="muted">This takes a few seconds.</p></section>
 <section id="failed" class="narrow hidden"><h1 tabindex="-1">Your photos did not load</h1><p>Nothing on the website has changed.</p><button class="main big" type="button" id="retry">Try again</button></section>
 
 <section id="add" class="hidden">
-  <div class="narrow" id="add-top">
-    <h1 tabindex="-1">Add photos</h1>
-    <p>Choose photos, check them, then put them in the gallery.</p>
-    <label class="main big pick">Choose photos<input id="files" type="file" accept="image/*" multiple></label>
+  <div class="head"><div><h1 tabindex="-1">Add photos</h1><p class="muted" id="add-help"></p></div></div>
+  <div class="dropzone" id="dropzone">
+    <svg class="icon" aria-hidden="true"><use href="#i-photos"/></svg>
+    <h2 id="drop-title">Choose up to 20 photos</h2>
+    <p class="muted" id="drop-help">Original photos from the camera look best.</p>
+    <label class="main pick"><span id="pick-text">Choose photos</span><input id="files" type="file" accept="image/*" multiple></label>
   </div>
-  <div id="new-work" class="hidden">
-    <ul class="news" id="news" aria-label="Chosen photos"></ul>
-    <div>
-      <fieldset><legend>Categories</legend>
-        <p class="muted">Pick at least one. It applies to all of these photos, and you can change it later.</p>
-        <div class="cats" id="new-cats"></div></fieldset>
-      <button type="button" class="link" id="cats-edit-2">Add or remove categories</button>
-      <label class="label" for="where">Where in the gallery?</label>
-      <select id="where"><option value="top">At the top, for your best photos</option><option value="mid">After the first 12 photos</option><option value="end">At the end</option></select>
-      <p class="box">These photos will be public. Please ask first if guests or children can be recognized.</p>
-      <button class="main big" id="go" type="button">Publish</button>
+  <div class="work hidden" id="new-work">
+    <div class="side panel">
+      <div id="for-all"><h2>Same for every photo?</h2>
+        <p class="muted">Tap a category to add it to all of them, then adjust any photo below.</p>
+        <div class="chips" id="new-cats" role="group" aria-label="Categories for every photo"></div></div>
+      <button type="button" class="link" id="cats-edit-2">Edit the category list</button>
+      <div class="field" style="margin-top:.5rem"><label class="label" for="where">Where in the gallery?</label>
+      <select id="where" style="width:100%"><option value="top">At the top</option><option value="mid">After the first 12 photos</option><option value="end">At the end</option></select></div>
+      <p class="muted" style="margin:1rem 0 0">These photos will be public. Please ask first if guests or children can be recognized.</p>
     </div>
+    <ul class="news" id="news" aria-label="Chosen photos"></ul>
   </div>
+  <div class="latest" id="latest"><h2>First in your gallery now</h2><ul class="grid" id="latest-grid" aria-label="First photos in the gallery"></ul></div>
 </section>
 
 <section id="gallery" class="hidden">
-  <h1 tabindex="-1">Gallery</h1>
-  <p class="muted" id="gallery-help"></p>
+  <div class="head"><div><h1 tabindex="-1">Gallery</h1><p class="muted" id="gallery-help"></p></div></div>
   <div class="tools"><div class="row">
     <select id="filter" aria-label="Show"></select>
-    <button type="button" id="select">Select</button>
     <button type="button" id="cats-edit">Edit categories</button>
+    <button type="button" id="select">Select</button>
   </div>
   <div class="row hidden" id="picked" style="margin-top:.5rem">
     <button type="button" class="grow" data-many="move">Move</button>
-    <button type="button" class="grow" data-many="tag">Change categories</button>
+    <button type="button" class="grow" data-many="tag">Categories</button>
     <button type="button" class="grow warn" data-many="remove">Remove</button>
   </div>
   <div class="row hidden" id="moving" style="margin-top:.5rem">
@@ -262,9 +321,8 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
 </section>
 
 <section id="site" class="hidden">
-  <h1 tabindex="-1">Website photos</h1>
-  <p class="muted" id="site-help">Tap a photo to replace it, move it, or choose which part shows.</p>
-  <div class="row"><select id="page" aria-label="Page"></select><button type="button" class="hidden" id="unplace">Cancel</button></div>
+  <div class="head"><div><h1 tabindex="-1">Website photos</h1><p class="muted" id="site-help"></p></div>
+  <div class="row"><select id="page" aria-label="Page"></select><button type="button" class="hidden" id="unplace">Cancel</button></div></div>
   <div id="parts"></div>
 </section>
 </main>
@@ -278,7 +336,7 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
 <dialog class="sheet sheet--wide" id="picker" aria-labelledby="picker-title"></dialog>
 <dialog class="ask" id="ask" aria-labelledby="ask-title"></dialog>
-<dialog class="ask wait" id="busy" aria-labelledby="busy-title"><h2 id="busy-title" tabindex="-1">Publishing</h2><p id="busy-text" role="status"></p><progress id="busy-bar" max="1" value="0" aria-label="Progress"></progress><p class="muted">Please keep this page open.</p></dialog>
+<dialog class="ask wait" id="busy" aria-labelledby="busy-title"><h2 id="busy-title" tabindex="-1">Publishing</h2><p id="busy-text" role="status"></p><progress id="busy-bar" max="1" value="0" aria-label="Progress"></progress><p class="muted" style="margin:.8rem 0 0">Please keep this page open.</p></dialog>
 
 <dialog class="editor" id="editor" aria-labelledby="editor-title">
   <div class="editor__head"><button type="button" id="ed-cancel">Cancel</button><h2 id="editor-title">Crop and rotate</h2><button type="button" class="main" id="ed-done">Done</button></div>
@@ -354,6 +412,12 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     return e;
   }
   function btn(text, fn, cls) { return el('button', { type: 'button', textContent: text, className: cls || '', onclick: fn }); }
+  function icon(name) {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
+    s.setAttribute('class', 'icon'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + name); s.append(u);
+    return s;
+  }
+  function act(name, text, fn, cls) { return el('button', { type: 'button', className: cls || '', onclick: fn }, [icon(name), text]); }
   function say(text, good) {
     $('message').textContent = text;
     $('message').classList.toggle('hidden', !text);
@@ -736,13 +800,15 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     var n = steps.length;
     syncCats();
     $('bar').classList.toggle('hidden', !n || !!movingIds || !!placing);
-    $('bar-text').textContent = n ? (n === 1 ? '1 change' : n + ' changes') + ' not on the website yet' : '';
+    $('bar-text').textContent = n ? (n === 1 ? '1 change' : n + ' changes') + ' not published yet' : '';
+    $('back').classList.remove('hidden');
+    $('publish').textContent = 'Publish';
     if (tab === 'gallery') drawGallery();
     if (tab === 'site') drawSite();
     if (tab === 'add') drawNews();
   }
   $('back').onclick = function () { if (steps.length) { work = steps.pop(); refresh(); if (!steps.length) document.querySelector('[data-tab=' + tab + ']').focus(); } };
-  $('publish').onclick = function () { publish([]); };
+  $('publish').onclick = function () { if (tab === 'add' && news.length) publishNews(); else publish([]); };
 
   function progress(text, v) { $('busy-text').textContent = text; $('busy-bar').value = v; }
   async function busy(title, job) {
@@ -836,27 +902,37 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
   $('tabs').onclick = function (e) { var b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); };
 
   /* ---------- Add ---------- */
+  // Category buttons. partly: categories only some of the photos have.
   function categories(box, chosen, partly, change) {
     box.replaceChildren.apply(box, Object.keys(CATS).map(function (k) {
-      var c = el('input', { type: 'checkbox', value: k, checked: chosen.indexOf(k) !== -1 });
-      if (partly && partly.indexOf(k) !== -1) c.indeterminate = true;
-      if (change) c.onchange = function () { change(k, c.checked); };
-      return el('label', {}, [c, CATS[k]]);
+      var b = btn(CATS[k], function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        change(k, on);
+      }, 'chip');
+      b.dataset.cat = k;
+      b.setAttribute('aria-pressed', chosen.indexOf(k) !== -1 ? 'true' : partly && partly.indexOf(k) !== -1 ? 'mixed' : 'false');
+      return b;
     }));
   }
-  // Keep the lists in step with the categories, without losing what is checked.
+  // Keep the lists in step with the categories, without losing what is chosen.
   var listed = '';
   function syncCats() {
     if (!work || JSON.stringify(work.cats) === listed) return;
     CATS = work.cats;
     listed = JSON.stringify(CATS);
-    categories($('new-cats'), Array.from($('new-cats').querySelectorAll(':checked')).map(function (c) { return c.value; }));
+    news.forEach(function (p) { p.tags = p.tags.filter(function (t) { return CATS[t]; }); p.showTags(); });
     if ($('filter').value && !CATS[$('filter').value] && ['all', 'none', 'small'].indexOf($('filter').value) === -1) $('filter').value = 'all';
   }
+  function setTag(p, k, on) { p.tags = p.tags.filter(function (t) { return t !== k; }); if (on) p.tags.push(k); }
 
-  $('files').onchange = async function () {
-    var list = Array.from(this.files), bad = [], small = 0;
-    this.value = '';
+  $('files').onchange = function () { var list = Array.from(this.files); this.value = ''; choose(list); };
+  // Photos can also be dropped onto the page on a computer.
+  $('add').addEventListener('dragover', function (e) { if (Array.from(e.dataTransfer.types).indexOf('Files') === -1) return; e.preventDefault(); $('dropzone').classList.add('over'); });
+  $('add').addEventListener('dragleave', function (e) { if (!$('add').contains(e.relatedTarget)) $('dropzone').classList.remove('over'); });
+  $('add').addEventListener('drop', function (e) { if (!e.dataTransfer.files.length) return; e.preventDefault(); $('dropzone').classList.remove('over'); choose(Array.from(e.dataTransfer.files).filter(function (f) { return !f.type || /^image\//.test(f.type); })); });
+  async function choose(list) {
+    var bad = [], small = 0;
     say('');
     if (news.length + list.length > MAX_PHOTOS) {
       list = list.slice(0, Math.max(0, MAX_PHOTOS - news.length));
@@ -873,31 +949,66 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     drawNews();
     if (small) bad.push(count(small) + (small === 1 ? ' is' : ' are') + ' small and may look blurry. Use the original from the phone or camera if you have it.');
     if (bad.length) say(bad.join(' '));
-  };
+  }
   async function font() { if (document.fonts) try { await document.fonts.load('600 24px Manrope'); } catch (e) { /* system font */ } }
 
   function addRow(p) {
-    var img = el('img', { alt: '' }), id = 'alt' + (++serial);
-    function paint() { var c = draw(p, 480, p.small, p.crop, p.mark); img.src = c.toDataURL('image/jpeg', .8); c.width = c.height = 0; }
+    var img = el('img', { alt: '' }), id = 'alt' + (++serial), title = el('h2'), chips = el('div', { className: 'chips', role: 'group' }), need = el('p', { className: 'need warn hidden', textContent: 'Choose at least one category.' });
+    p.tags = [];
+    function paint() { var c = draw(p, 640, p.small, p.crop, p.mark); img.src = c.toDataURL('image/jpeg', .8); c.width = c.height = 0; }
     async function edit() { if (await crop(p)) paint(); }
-    var turn = btn('Rotate', function () { turnRight(p); paint(); }), cut = btn('Crop', edit);
-    var gone = btn('Remove', function () { URL.revokeObjectURL(p.url); news.splice(news.indexOf(p), 1); li.remove(); drawNews(); $('files').focus(); });
     var alt = el('input', { type: 'text', id: id, maxLength: 125, placeholder: 'Gold mandap with red roses' });
     alt.oninput = function () { p.alt = alt.value; };
-    var thumb = el('button', { type: 'button', className: 'thumb', 'aria-label': 'Crop and rotate this photo', onclick: edit }, [img]);
-    var li = el('li', { className: 'new' }, [thumb, el('div', {}, [el('div', { className: 'row' }, [turn, cut, gone]),
-      el('label', { className: 'label', htmlFor: id, textContent: 'What is in the photo? (optional)' }), alt])]);
+    var thumb = el('button', { type: 'button', className: 'thumb', onclick: edit }, [img]);
+    var li = el('li', { className: 'new' }, [thumb,
+      el('div', {}, [el('div', { className: 'new__title' }, [title]), el('div', { className: 'acts acts--small' }, [
+        act('turn', 'Rotate', function () { turnRight(p); paint(); }), act('crop', 'Crop', edit),
+        act('remove', 'Remove', function () { URL.revokeObjectURL(p.url); news.splice(news.indexOf(p), 1); li.remove(); refresh(); $('files').focus(); })])]),
+      el('div', { className: 'new__rest' }, [
+        el('div', { className: 'field' }, [el('span', { className: 'label', textContent: 'Categories' }), chips, need]),
+        el('div', { className: 'field' }, [el('label', { className: 'label', htmlFor: id, textContent: 'Description (optional)' }), alt])])]);
+    p.row = li;
+    p.number = function (n) { title.textContent = 'Photo ' + n; thumb.setAttribute('aria-label', 'Crop and rotate photo ' + n); chips.setAttribute('aria-label', 'Categories for photo ' + n); };
+    p.needs = function (on) { li.classList.toggle('needs', on); need.classList.toggle('hidden', !on); };
+    p.showTags = function () { categories(chips, p.tags, null, function (k, on) { setTag(p, k, on); if (p.tags.length) p.needs(false); drawNews(); }); if (p.tags.length) p.needs(false); };
+    p.showTags();
     $('news').append(li);
     paint();
   }
   function drawNews() {
-    $('new-work').classList.toggle('hidden', !news.length);
-    $('go').textContent = 'Publish ' + count(news.length) + (steps.length ? ' and ' + (steps.length === 1 ? '1 other change' : steps.length + ' other changes') : '');
-    if (news.length) $('bar').classList.add('hidden');
+    var n = news.length, some = {}, missing = news.filter(function (p) { return !p.tags.length; }).length;
+    $('add').classList.toggle('has-news', !!n);
+    $('new-work').classList.toggle('hidden', !n);
+    $('latest').classList.toggle('hidden', !!n);
+    $('for-all').classList.toggle('hidden', n < 2);
+    $('add-help').textContent = n ? 'Check each photo and choose its categories.' : 'New photos go straight into your gallery.';
+    $('drop-title').textContent = n ? count(n) + ' chosen' : 'Choose up to ' + MAX_PHOTOS + ' photos';
+    $('drop-help').textContent = (matchMedia('(pointer: fine)').matches ? 'Drag them here, or pick them from your computer. ' : '') + 'Original photos from the camera look best.';
+    $('pick-text').textContent = n ? 'Add more' : 'Choose photos';
+    if (!n) {
+      $('latest-grid').replaceChildren.apply($('latest-grid'), work.cards.slice(0, 6).map(function (c) { return el('li', {}, [el('button', { type: 'button', className: 'thumb', 'aria-label': 'Edit: ' + c.alt, onclick: function () { show('gallery'); $('filter').value = 'all'; drawGallery(); openCard(c.id); } }, [photo(c.src)])]); }));
+      return;
+    }
+    news.forEach(function (p, i) { p.number(i + 1); p.tags.forEach(function (t) { some[t] = (some[t] || 0) + 1; }); });
+    var focus = document.activeElement && $('new-cats').contains(document.activeElement) ? document.activeElement.dataset.cat : null;
+    categories($('new-cats'), Object.keys(some).filter(function (t) { return some[t] === n; }), Object.keys(some).filter(function (t) { return some[t] < n; }), function (k, on) {
+      news.forEach(function (p) { setTag(p, k, on); p.showTags(); });
+      drawNews();
+    });
+    if (focus) $('new-cats').querySelector('[data-cat="' + focus + '"]').focus({ preventScroll: true });
+    $('bar').classList.remove('hidden');
+    $('back').classList.add('hidden');
+    $('bar-text').textContent = missing ? (missing === n ? (n === 1 ? 'Choose a category' : 'Choose categories') : count(missing) + ' still ' + (missing === 1 ? 'needs' : 'need') + ' a category') : 'Ready to publish';
+    $('publish').textContent = 'Publish ' + count(n);
   }
-  $('go').onclick = async function () {
-    var tags = Array.from($('new-cats').querySelectorAll(':checked')).map(function (c) { return c.value; });
-    if (!tags.length) { say('Please pick at least one category.'); $('new-cats').querySelector('input').focus(); return; }
+  async function publishNews() {
+    var missing = news.filter(function (p) { return !p.tags.length; });
+    if (missing.length) {
+      missing.forEach(function (p) { p.needs(true); });
+      missing[0].row.scrollIntoView({ block: 'center' });
+      missing[0].row.querySelector('.chip').focus({ preventScroll: true });
+      return;
+    }
     var n = news.length, was = work, wasSteps = steps;
     await publish(news, async function () {
       var made = [];
@@ -905,7 +1016,7 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
         progress('Getting photo ' + (i + 1) + ' of ' + n + ' ready', 0);
         var out = await finish(news[i], MAX_SIDE, MAX_BYTES), path = keep('assets/gallery/upload-' + stamp() + '.jpg', out.blob);
         files[path].fresh = true;
-        made.push({ id: path, src: path, alt: news[i].alt.trim() || CATS[tags[0]] + ' decor by Ladoo and Lights', w: out.w, h: out.h, tags: tags });
+        made.push({ id: path, src: path, alt: news[i].alt.trim() || CATS[news[i].tags[0]] + ' decor by Ladoo and Lights', w: out.w, h: out.h, tags: news[i].tags.slice() });
       }
       var where = $('where').value, at = where === 'top' ? 0 : where === 'mid' ? 12 : work.cards.length;
       steps = steps.concat([work]);
@@ -917,9 +1028,8 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     news = [];
     $('news').textContent = '';
     $('where').value = 'top';
-    categories($('new-cats'), []);
     refresh();
-  };
+  }
 
   /* ---------- Gallery ---------- */
   function visible() {
@@ -965,7 +1075,7 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     $('picked').querySelectorAll('button').forEach(function (b) { b.disabled = !picked.size; });
     $('moving').classList.toggle('hidden', !movingIds);
     $('gallery-help').textContent = movingIds ? 'Now tap the photo that ' + (movingIds.length === 1 ? 'it' : 'they') + ' should go in front of.' : selecting ? (picked.size ? count(picked.size) + ' selected.' : 'Tap the photos you want to change.')
-      : 'Tap a photo to edit it. Number 1 shows first.' + (matchMedia('(pointer: fine)').matches ? ' You can also drag photos to reorder them.' : '');
+      : 'Tap a photo to edit it. Number 1 shows first.' + (matchMedia('(pointer: fine)').matches ? ' Drag photos to reorder them.' : '');
   }
   $('gallery-help').setAttribute('role', 'status');
   $('filter').onchange = function () { shown = PAGE; drawGallery(); };
@@ -1039,7 +1149,7 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
       return true;
     }
     function go(k) { var to = list[at + k]; if (to && save()) openCard(to.id); }
-    var holder = el('div'), warn = el('p', { className: 'warn hidden', role: 'alert' }), cats = el('div', { className: 'cats' });
+    var holder = el('div'), warn = el('p', { className: 'warn hidden', role: 'alert' }), cats = el('div', { className: 'chips', role: 'group', 'aria-label': 'Categories' });
     function paint() { holder.replaceChildren(photo(draft.src, { className: 'sheet__photo', alt: draft.alt, loading: 'eager' })); }
     paint();
     categories(cats, draft.tags, null, function (k, on) { draft.tags = draft.tags.filter(function (t) { return t !== k; }); if (on) draft.tags.push(k); warn.classList.add('hidden'); });
@@ -1063,23 +1173,23 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     var small = Math.max(c.w, c.h) < 400;
     sheet(d, 'Photo ' + (work.cards.indexOf(c) + 1), [holder,
       small ? el('p', { className: 'muted', textContent: 'This is a small photo, so it may look blurry when opened. If you have the original, add that and remove this one.' }) : '',
-      el('div', { className: 'row' }, [btn('Crop and rotate', edit, 'grow'),
-        btn('Move', function () { if (!save()) return; d.close(); movingIds = [id]; refresh(); }, 'grow'),
-        btn('Use on a page', function () { if (!save()) return; d.close(); var f = work.cards.find(function (x) { return x.id === id; }); show('site', true); placing = f; movingIds = null; refresh(); window.scrollTo(0, 0); }, 'grow'),
-        btn('Remove', async function () { if (await removeCards([id])) d.close(); }, 'grow warn')]),
-      el('label', { className: 'label', htmlFor: 'card-alt', textContent: 'What is in the photo?' }), alt,
-      el('fieldset', {}, [el('legend', { textContent: 'Categories' }), warn, cats])
+      el('div', { className: 'acts' }, [act('crop', 'Crop', edit),
+        act('move', 'Move', function () { if (!save()) return; d.close(); movingIds = [id]; refresh(); }),
+        act('site', 'Use on page', function () { if (!save()) return; d.close(); var f = work.cards.find(function (x) { return x.id === id; }); show('site', true); placing = f; movingIds = null; refresh(); window.scrollTo(0, 0); }),
+        act('remove', 'Remove', async function () { if (await removeCards([id])) d.close(); }, 'warn')]),
+      el('div', { className: 'field' }, [el('span', { className: 'label', textContent: 'Categories' }), cats, warn]),
+      el('div', { className: 'field' }, [el('label', { className: 'label', htmlFor: 'card-alt', textContent: 'Description' }), alt])
     ], [prev, next, btn('Done', function () { if (save()) d.close(); }, 'main')], async function () { if (!dirty() || await ask('Leave without keeping your edits?', 'The edits to this photo will be lost.', 'Leave')) d.close(); });
     d.oncancel = function (e) { if (dirty()) { e.preventDefault(); d.querySelector('.sheet__head button').click(); } };
   }
 
   function tagMany(ids) {
-    var list = work.cards.filter(function (c) { return ids.indexOf(c.id) !== -1; }), want = {}, d = $('sheet'), cats = el('div', { className: 'cats' }), warn = el('p', { className: 'warn', role: 'alert' });
+    var list = work.cards.filter(function (c) { return ids.indexOf(c.id) !== -1; }), want = {}, d = $('sheet'), cats = el('div', { className: 'chips', role: 'group', 'aria-label': 'Categories' }), warn = el('p', { className: 'warn', role: 'alert', style: 'margin-top:.8rem' });
     function has(k) { return list.filter(function (c) { return c.tags.indexOf(k) !== -1; }).length; }
     var keys = Object.keys(CATS);
     categories(cats, keys.filter(function (k) { return has(k) === list.length; }), keys.filter(function (k) { return has(k) && has(k) < list.length; }), function (k, on) { want[k] = on; });
     d.oncancel = null;
-    sheet(d, 'Change categories for ' + count(ids.length), [el('p', { textContent: 'Check a category to add it to all of them. Uncheck it to take it off all of them. A dash means only some have it now.' }), warn, cats],
+    sheet(d, 'Change categories for ' + count(ids.length), [el('p', { textContent: 'Tap a category to add it to all of these photos, or to take it off all of them. A dashed outline means only some have it now.' }), cats, warn],
       [btn('Done', function () {
         var after = list.map(function (c) { var t = c.tags.filter(function (k) { return want[k] !== false; }); keys.forEach(function (k) { if (want[k] && t.indexOf(k) === -1) t.push(k); }); return t; });
         if (after.some(function (t) { return !t.length; })) { warn.textContent = 'Every photo needs at least one category.'; return; }
@@ -1303,16 +1413,16 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
     paint();
     sheet(d, PAGES[s.file][1][s.part][0] + ', spot ' + (at + 1), [
       el('p', { className: 'muted', textContent: 'Drag the photo to choose which part shows.' + (k.panel ? ' The pale box is where the text sits.' : '') }), views,
-      el('div', { className: 'row', role: 'group', 'aria-label': 'Which part shows' }, [arrow('\u2190', 'Show more of the left', -10, 0), arrow('\u2192', 'Show more of the right', 10, 0), arrow('\u2191', 'Show more of the top', 0, -10), arrow('\u2193', 'Show more of the bottom', 0, 10), btn('Center', function () { v.pos = [50, 50]; v.name = ''; place(); })]),
+      el('div', { className: 'row nudge', role: 'group', 'aria-label': 'Which part shows' }, [arrow('\u2190', 'Show more of the left', -10, 0), arrow('\u2192', 'Show more of the right', 10, 0), arrow('\u2191', 'Show more of the top', 0, -10), arrow('\u2193', 'Show more of the bottom', 0, 10), btn('Center', function () { v.pos = [50, 50]; v.name = ''; place(); })]),
       size, warn,
-      el('div', { className: 'row' }, [btn('Choose from gallery', async function () { var c = await pick(s); if (c) use(fromCard(c)); }, 'main grow'),
-        el('label', { className: 'pick grow' }, ['New photo', file]),
-        btn('Crop and rotate', async function () {
+      el('div', { className: 'acts' }, [act('gallery', 'From gallery', async function () { var c = await pick(s); if (c) use(fromCard(c)); }),
+        el('label', { className: 'pick' }, [icon('new'), 'New photo', file]),
+        act('crop', 'Crop', async function () {
           warn.textContent = '';
           try { await font(); var p = recipe(await loadPath(v.src), null); p.trim = false; p.mark = false; p.hasMark = true; p.alt = v.alt; await edit(p); } catch (e) { warn.textContent = 'This photo could not be opened for editing.'; }
-        }, 'grow')]),
-      alt ? el('label', { className: 'label', htmlFor: 'spot-alt', textContent: 'What is in the photo?' }) : '', alt || '',
-      group.length > 1 ? el('div', { className: 'row', style: 'margin-top:1rem' }, [
+        })]),
+      alt ? el('div', { className: 'field' }, [el('label', { className: 'label', htmlFor: 'spot-alt', textContent: 'Description' }), alt]) : '',
+      group.length > 1 ? el('div', { className: 'row', style: 'margin-top:1.25rem' }, [
         el('button', { type: 'button', className: 'grow', textContent: 'Swap with spot ' + at, disabled: at === 0, onclick: function () { swap(-1); } }),
         el('button', { type: 'button', className: 'grow', textContent: 'Swap with spot ' + (at + 2), disabled: at === group.length - 1, onclick: function () { swap(1); } })]) : ''
     ], [btn('Done', function () { save(); d.close(); }, 'main')], async function () { if (!dirty() || await ask('Leave without keeping your edits?', 'The edits to this spot will be lost.', 'Leave')) d.close(); });
@@ -1469,15 +1579,15 @@ progress { width: 100%; height: .75rem; accent-color: var(--red); }
   $('menu').onclick = function () {
     var d = $('sheet'), key = read(KEY);
     d.oncancel = null;
-    sheet(d, 'More', [
+    sheet(d, 'More', [el('div', { className: 'menu' }, [
       base ? el('div', {}, [el('h2', { textContent: 'Undo the last publish' }), el('p', { className: 'muted', textContent: 'Puts the website back to how it was before the last change made here.' }), btn('Undo last publish', function () { d.close(); undoPublish(); })]) : '',
-      el('div', { style: 'margin-top:1.75rem' }, [el('h2', { textContent: 'Practice' }), el('p', { className: 'muted', textContent: PRACTICE ? 'You are practicing now. Nothing changes the real website.' : 'Try everything without changing the real website.' }),
+      el('div', {}, [el('h2', { textContent: 'Practice' }), el('p', { className: 'muted', textContent: PRACTICE ? 'You are practicing now. Nothing changes the real website.' : 'Try everything without changing the real website.' }),
         el('a', { href: PRACTICE ? 'upload.html' : 'upload.html?practice', textContent: PRACTICE ? 'Leave practice mode' : 'Open practice mode' })]),
-      el('div', { style: 'margin-top:1.75rem' }, [el('h2', { textContent: 'See the website' }), el('p', {}, [el('a', { href: 'index.html', textContent: 'Homepage' }), ' and ', el('a', { href: 'gallery.html', textContent: 'gallery' })])]),
-      key && !PRACTICE ? el('div', { style: 'margin-top:1.75rem' }, [el('h2', { textContent: 'This device' }), btn('Remove the access key', async function () {
+      el('div', {}, [el('h2', { textContent: 'See the website' }), el('p', {}, [el('a', { href: 'index.html', textContent: 'Homepage' }), ' and ', el('a', { href: 'gallery.html', textContent: 'gallery' })])]),
+      key && !PRACTICE ? el('div', {}, [el('h2', { textContent: 'This device' }), btn('Remove the access key', async function () {
         if (await ask('Remove the access key?', 'You will need the key again to change photos from this device.', 'Remove')) { write(KEY, null); steps = []; news = []; location.reload(); }
-      }, 'link')]) : ''
-    ]);
+      }, 'warn')]) : ''
+    ])]);
   };
   async function undoPublish() {
     if (PRACTICE) { say('Practice mode does not publish, so there is nothing to undo here. Use Undo at the bottom instead.', true); return; }
