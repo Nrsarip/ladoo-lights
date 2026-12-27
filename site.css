@@ -649,3 +649,21 @@ html:has(dialog[open]) { overflow: hidden; }
 .insta iframe { position: absolute; inset: 0; display: block; width: 100%; height: calc(66.67cqw + 11rem); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; visibility: hidden; }
 .insta.is-loaded > a { display: none; }
 .insta.is-loaded iframe { position: static; visibility: visible; }
+
+/* ==== Frosted top bar. Photos at the top of a page run underneath it.
+   62% white keeps the dark menu text above 4.5:1 even over a black photo, but
+   not red text, so the current page is bold with a red line under it. */
+.site-header { background: rgba(255, 255, 255, .62); border-bottom-color: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.site-nav a:hover { background: rgba(255, 255, 255, .55); }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.site-nav[data-open="true"] { background: #fff; }
+.showcase, .banner { margin-top: calc(var(--header-h) * -1); }
+.slides__stage { height: calc(clamp(19rem, 58vh, 30rem) + var(--header-h)); }
+.banner { min-height: calc(clamp(20rem, 48vh, 28rem) + var(--header-h)); }
+@media (max-width: 40rem) { .banner { min-height: calc(31rem + var(--header-h)); } }
+@media (min-width: 62rem) {
+  .slides__stage { height: clamp(38rem, 100vh, 65rem); }
+  .banner { min-height: calc(clamp(26rem, 56vh, 36rem) + var(--header-h)); }
+}
+@media (prefers-reduced-transparency: reduce) { .site-header { background: #fff; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: rgba(255, 255, 255, .92); } }
