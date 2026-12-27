@@ -3,9 +3,15 @@
   "configurations": [
     {
       "name": "ladoo-lights",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8788", "--bind", "127.0.0.1"],
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-p", "8788", "."],
       "port": 8788
+    },
+    {
+      "name": "ladoo-lights-python",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8789", "--bind", "127.0.0.1"],
+      "port": 8789
     }
   ]
 }

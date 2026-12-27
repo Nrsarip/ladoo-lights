@@ -13,7 +13,7 @@ The people asking are usually the owners, not programmers. Talk about photos and
 
 1. **Get the latest version.** `git status`, then `git pull --ff-only` on `main`. If there are unpublished changes you did not make, say what they are and ask before touching them.
 2. **Make the change** using the rules below.
-3. **Check it.** Run `photos.py check`, start the preview (`.claude/launch.json`, server `ladoo-lights`), and look at the changed page at computer and phone width.
+3. **Check it.** Run `photos.py check`, start the preview (`.claude/launch.json`, server `ladoo-lights`, or `ladoo-lights-python` if Node is not installed), and look at the changed page at computer and phone width.
 4. **Show it and ask to publish.** Send a picture of the result and ask: "Shall I put this on the live website?" Never publish without a yes to that specific change.
 5. **Publish and confirm** (see Publishing).
 
@@ -98,6 +98,7 @@ Never enlarge a small photo. Never commit the originals: the repository is publi
 - **Inquiry form:** keep the Formspree address, the field names (`name`, `email`, `event_type`, `event_date`, `message`, `_gotcha`) and `data-form`.
 - **gallery.html:** keep the `AUTOGALLERY` comments, `id="autoGalleryGrid"` and plain ASCII text. Use the photo tool instead of editing cards by hand.
 - `CNAME`, `admin.html`, `upload.html`, `holder.html`: leave alone unless asked.
+- **Upload page** (`upload.html`): the family adds photos from their phones here, and they go straight to `main` at the top of the gallery as `upload-*.jpg`. So pull before every change, and offer to move the best ones up and ordinary ones down. Its category list must match `CATEGORY_NAMES` in `site.js`. Setup steps are in `UPLOAD_SETUP.md`.
 - **Privacy:** Google Analytics loads only after the visitor agrees. The owner chose to load the Instagram feed for everyone, and the cookie notice and `privacy.html` say so. If either changes, update both and rename `CONSENT_KEY` in `site.js` so visitors see the new notice. Anything else new that loads from another company needs the same treatment and a line in `privacy.html`.
 - **Accessibility:** every photo has a description, text contrast is at least 4.5:1, everything works by keyboard, and motion stops for people who ask for reduced motion.
 - Never put passwords, tokens, client contact details or private addresses in the repository. Everything in it is public.
