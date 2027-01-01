@@ -673,4 +673,4 @@ html:has(dialog[open]) { overflow: hidden; }
 .brand img { flex: none; width: auto; height: 3.4rem; }
 .footer-brand img { display: block; width: auto; height: 7rem; margin-bottom: 1rem; }
 @media (max-width: 40rem) { .brand { gap: .5rem; width: 8.6rem; white-space: normal; font-size: 1.1rem; line-height: 1.15; } .brand img { height: 3.1rem; } }
-@media (max-width: 23rem) { .brand { gap: .35rem; width: 7.2rem; font-size: .98rem; } .brand img { height: 2.7rem; } }
+@media (max-width: 23rem) { .brand { gap: .35rem; width: 7.4rem; font-size: .96rem; } .brand img { height: 2.5rem; } }
