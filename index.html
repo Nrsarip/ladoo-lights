@@ -15,6 +15,16 @@
 <link rel="preload" as="image" href="assets/hero/stage-red-peach.avif" type="image/avif">
 <link rel="stylesheet" href="v/site-565dd47c.css">
 <script src="v/site-eb3d5638.js" defer></script>
+<style>
+.newyear-banner{display:flex;align-items:center;gap:12px;background:#fff5e3;color:#713b22;border-bottom:1px solid #e6c58b;padding:9px 16px;font-size:14px;font-weight:600;overflow:hidden}
+.newyear-window{flex:1;min-width:0;overflow:hidden}
+.newyear-track{display:flex;width:max-content;animation:newyear-scroll 32s linear infinite}
+.newyear-track span{white-space:nowrap;padding-right:64px}
+@keyframes newyear-scroll{to{transform:translateX(-50%)}}
+.newyear-banner:hover .newyear-track,.newyear-banner:focus-within .newyear-track,.newyear-banner:has(input:checked) .newyear-track{animation-play-state:paused}
+.newyear-pause{flex:none;font-size:12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.newyear-track{animation:none;width:auto;display:block}.newyear-track span{white-space:normal;padding:0}.newyear-track span[aria-hidden]{display:none}.newyear-pause{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -35,6 +45,7 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
+<aside class="newyear-banner" aria-label="New Year greeting"><div class="newyear-window"><div class="newyear-track"><span>✦ Happy New Year 2027! May your year sparkle with joy, shine with love, and be filled with the most beautiful celebrations. ✦</span><span aria-hidden="true">✦ Happy New Year 2027! May your year sparkle with joy, shine with love, and be filled with the most beautiful celebrations. ✦</span></div></div><label class="newyear-pause"><input type="checkbox"> Pause</label></aside>
 <section class="showcase">
   <div class="slides" id="slideshow" role="region" aria-roledescription="carousel" aria-label="Featured decorations">
     <div class="slides__stage"><div class="slide slide--stage-red-peach is-active" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="assets/hero/stage-red-peach.avif" fetchpriority="high" alt="Ceremony stage with red and peach drapes, framed paintings and a red and white chair" width="2000" height="1334"></div><div class="slide slide--mandap-gold" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true"><img data-src="assets/hero/mandap-gold.avif" alt="Mandap with gold pillars, a red and white rose canopy and a green backdrop" width="1024" height="768"></div><div class="slide slide--stage-blue" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true"><img data-src="assets/hero/stage-blue.avif" alt="Stage with a blue lit backdrop, cream sofa and rows of flowers" width="2000" height="1500"></div><div class="slide slide--puja-pink" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true"><img data-src="assets/hero/puja-pink.avif" alt="Pink and gold puja backdrop with marigold garlands and a red carpet in a living room" width="2000" height="1282"></div><div class="slide slide--flower-cart" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true"><img data-src="assets/hero/flower-cart.avif" alt="Orange flower cart with black wheels under colorful umbrellas" width="2000" height="1500"></div></div>
